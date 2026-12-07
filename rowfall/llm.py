@@ -12,7 +12,7 @@ from .usage import USAGE
 
 BASE_URL = os.environ.get("ROWFALL_LLM_BASE_URL", "https://api.venice.ai/api/v1")
 TEMPLATE_MODEL = os.environ.get("ROWFALL_TEMPLATE_MODEL", "qwen3-235b-a22b-instruct-2507")
-PLANNER_MODEL = os.environ.get("ROWFALL_PLANNER_MODEL", "z-ai-glm-5-3")
+PLANNER_MODEL = os.environ.get("ROWFALL_PLANNER_MODEL", "qwen3-coder-480b-a35b-instruct-turbo")
 
 
 class LLMError(RuntimeError):
@@ -38,13 +38,14 @@ def chat(messages: list[dict], *, model: str = TEMPLATE_MODEL, max_tokens: int =
     if "venice" in BASE_URL:
         body["venice_parameters"] = {"include_venice_system_prompt": False, "disable_thinking": True}
     last = None
-    for attempt in range(4):
+    for attempt in range(10):
         try:
             r = requests.post(f"{BASE_URL}/chat/completions", json=body,
                               headers={"Authorization": f"Bearer {_key()}"}, timeout=120)
             if r.status_code == 429 or r.status_code >= 500:
                 last = LLMError(f"{r.status_code}: {r.text[:200]}")
-                time.sleep(2 * (attempt + 1))
+                wait = float(r.headers.get("Retry-After") or 0) or min(30, 2 ** attempt)
+                time.sleep(wait)
                 continue
             if r.status_code != 200:
                 raise LLMError(f"{r.status_code}: {r.text[:300]}")

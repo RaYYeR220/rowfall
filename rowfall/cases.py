@@ -17,7 +17,7 @@ CASES = [
         "id": "ssh-bruteforce",
         "system": "OpenSSH",
         "title": "SSH brute force on a lab server",
-        "question": "Which 5 source IP addresses had the most failed password attempts (any user, valid or invalid)? Return ip and attempts.",
+        "question": "Which 5 source IP addresses produced the most 'Failed password for ...' lines (valid or invalid users)? Return ip and attempts.",
         "oracle": {"templates": ["Failed password for <*> from <*> port <*> ssh2",
                                  "Failed password for invalid user <*> from <*> port <*> ssh2"], "slot": 1, "top": 5},
     },
@@ -34,7 +34,7 @@ CASES = [
         "title": "MapReduce job losing its ResourceManager",
         "question": "Which server address:port did the job keep retrying to connect to, and how many retry lines were logged for each? Return server and retries.",
         "oracle": {"templates": ["Retrying connect to server: <*>:<*>. Already tried <*> time(s); retry policy is RetryUpToMaximumCountWithFixedSleep(maxRetries=<*>, sleepTime=<*> MILLISECONDS)"],
-                   "slot": 0, "top": 5},
+                   "slot": [0, 1], "top": 5},
     },
 ]
 
@@ -46,7 +46,7 @@ REFUSAL = {
 }
 
 
-def oracle_counts(case: dict) -> list[tuple[str, int]]:
+def oracle_counts(case: dict, top: int | None = None) -> list[tuple[str, int]]:
     ds = loghub.load(case["system"])
     rxs = [to_regex(t) for t in case["oracle"]["templates"]]
     gts = set(case["oracle"]["templates"])
@@ -56,24 +56,26 @@ def oracle_counts(case: dict) -> list[tuple[str, int]]:
             for rx in rxs:
                 m = rx.match(content)
                 if m:
-                    c[m.group(case["oracle"]["slot"] + 1).strip()] += 1
+                    slots = case["oracle"]["slot"]
+                    slots = slots if isinstance(slots, list) else [slots]
+                    c[":".join(m.group(k + 1).strip() for k in slots)] += 1
                     break
-    return c.most_common(case["oracle"]["top"])
+    return c.most_common(top)
 
 
-def compare(answer: dict, expected: list[tuple[str, int]]) -> dict:
-    """The agent's top rows must name the same keys with the same counts as the oracle."""
+def compare(answer: dict, case: dict) -> dict:
+    """The agent's top N rows must carry exactly the oracle's count for each key it names, and
+    its counts must equal the oracle's top-N counts (so ties may come in any order)."""
+    full = dict(oracle_counts(case))
+    n = min(case["oracle"]["top"], len(full))
+    expected = oracle_counts(case, n)
     rows = answer.get("rows") or []
     got = []
-    for r in rows[: len(expected)]:
+    for r in rows[:n]:
         key = next((str(v) for v in r if isinstance(v, str)), str(r[0]))
         num = next((int(v) for v in r[::-1] if isinstance(v, (int, float)) and not isinstance(v, bool)), None)
-        got.append((key.strip(), num))
-    exp_map = dict(expected)
-
-    def norm(k):
-        return re.sub(r"^/", "", k)
-
-    match = sum(1 for k, n in got if exp_map.get(norm(k)) == n or exp_map.get(k) == n)
-    return {"expected": expected, "got": got, "matched": match, "of": len(expected),
-            "ok": match == len(expected) and len(got) == len(expected)}
+        got.append((re.sub(r"^/", "", key.strip()), num))
+    matched = sum(1 for k, v in got if full.get(k) == v)
+    same_counts = [v for _, v in got] == [v for _, v in expected]
+    return {"expected": expected, "got": got, "matched": matched, "of": n,
+            "ok": matched == n and same_counts}

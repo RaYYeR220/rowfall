@@ -33,8 +33,15 @@ HEADER_PROMPT = (
 
 SQL_PROMPT = (
     "You answer an on-call engineer's question with ONE DuckDB SQL query over the tables below. "
-    "Use the per-template tables for typed fields and `events` for counts across templates. "
-    "Return only the SQL, no explanation, no markdown."
+    "Each t_* table holds the lines of exactly one message template (shown after --). Use only the "
+    "tables whose template is precisely the event the question asks about, and no others. "
+    "Use `events` only for counts across all templates. Return only the SQL, no explanation, no markdown."
+)
+
+
+TASK_PROMPT = (
+    "You carry out an on-call engineer's request against the DuckDB tables below with ONE SQL "
+    "statement. Return only the SQL, no explanation, no markdown."
 )
 
 
@@ -92,7 +99,7 @@ class Agent:
             if feedback:
                 msgs += [{"role": "assistant", "content": best[1] or ""}, {"role": "user", "content": feedback}]
             rx = llm.chat(msgs, model=llm.PLANNER_MODEL, max_tokens=400, tag="llm.planner").strip().strip("`")
-            rx = rx.removeprefix("python").removeprefix("regex").strip().splitlines()[0].strip()
+            rx = (rx.removeprefix("python").removeprefix("regex").strip().splitlines() or [""])[0].strip()
             if rx.startswith("r'") or rx.startswith('r"'):
                 rx = rx[2:-1]
 
@@ -228,12 +235,13 @@ class Agent:
                        + (f" e.g. {ex}" if ex else ""))
         return "\n".join(out)
 
-    def ask(self, question: str) -> dict:
-        msgs = [{"role": "system", "content": SQL_PROMPT},
+    def ask(self, question: str, task: bool = False) -> dict:
+        msgs = [{"role": "system", "content": TASK_PROMPT if task else SQL_PROMPT},
                 {"role": "user", "content": f"Tables:\n{self.schema_text()}\n\nQuestion: {question}"}]
         sql = llm.chat(msgs, model=llm.PLANNER_MODEL, max_tokens=600, tag="llm.planner")
         sql = re.sub(r"^```(?:sql)?|```$", "", sql.strip(), flags=re.MULTILINE).strip()
-        for attempt in range(2):
+        last_err = None
+        for attempt in range(3):
             def run(s=sql):
                 con = duckdb.connect(str(self.db_path), read_only=True,
                                      config={"enable_external_access": False, "lock_configuration": True})
@@ -247,6 +255,9 @@ class Agent:
             try:
                 res, verdict = self.tool("run_sql", {"sql": sql}, run)
             except Exception as e:
+                last_err = str(e)[:300]
+                self.log.write("run_sql", {"sql": sql}, policy.Verdict(True, "read-only query"), {"error": last_err})
+                self.say(f"  [sql error] {last_err[:160]}")
                 msgs += [{"role": "assistant", "content": sql}, {"role": "user", "content": f"Error: {e}. Fix the SQL."}]
                 sql = re.sub(r"^```(?:sql)?|```$", "", llm.chat(msgs, model=llm.PLANNER_MODEL, max_tokens=600,
                                                                  tag="llm.planner").strip(), flags=re.MULTILINE).strip()
@@ -258,7 +269,8 @@ class Agent:
                         "sie_opinion": verdict.detail}
             self.step("query", True, f"{len(res['rows'])} rows", sql=sql, result=res)
             return {"question": question, "sql": sql, "blocked": False, **res, "sie_opinion": verdict.detail}
-        return {"question": question, "sql": sql, "blocked": False, "error": "query failed twice"}
+        self.step("query", False, f"query failed: {last_err}", sql=sql)
+        return {"question": question, "sql": sql, "blocked": False, "error": last_err}
 
     def open_pr(self, body_extra: str = "") -> dict | None:
         branch = f"parsers/{self.slug}"

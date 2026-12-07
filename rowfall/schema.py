@@ -38,6 +38,7 @@ FAILURE_KINDS = {"authentication failure", "network or connection error", "excep
                  "resource or capacity problem"}
 
 CONFIDENT = 0.5
+_IPV4 = re.compile(r"/?\d{1,3}(?:\.\d{1,3}){3}")
 
 
 def _cast_ok(values: list[str], sql_type: str) -> bool:
@@ -64,7 +65,8 @@ def type_slots(templates: list[Template], members: dict[str, list[str]], example
         for k, (a, b) in enumerate(spans):
             values[(tid, k)].append(ln[a:b])
             for e in es:
-                if e["start"] < b and e["end"] > a:  # overlap
+                inter = min(b, e["end"]) - max(a, e["start"])
+                if inter > 0 and inter >= 0.6 * (e["end"] - e["start"]):  # the entity sits in this slot
                     votes[(tid, k)][e["label"]] += 1
                     best_score[(tid, k, e["label"])] = max(best_score[(tid, k, e["label"])], e["score"])
     out: dict[str, list[dict]] = {}
@@ -74,7 +76,9 @@ def type_slots(templates: list[Template], members: dict[str, list[str]], example
         for k in range(n):
             vals = values.get((t.id, k), [])
             label, score = None, 0.0
-            if votes.get((t.id, k)):
+            if vals and all(_IPV4.fullmatch(v) for v in vals):
+                label, score = "ip address", 1.0
+            elif votes.get((t.id, k)):
                 label = votes[(t.id, k)].most_common(1)[0][0]
                 score = best_score[(t.id, k, label)]
             if label and score >= CONFIDENT:
