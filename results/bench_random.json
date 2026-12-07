@@ -1,0 +1,335 @@
+{
+ "systems": {
+  "Apache": {
+   "system": "Apache",
+   "lines": 2000,
+   "gt_templates": 6,
+   "drain": {
+    "GA": 1.0,
+    "PA": 0.6995,
+    "templates": 6,
+    "seconds": 0.03
+   },
+   "random": {
+    "GA": 1.0,
+    "PA": 1.0,
+    "templates": 6,
+    "rounds": 2,
+    "llm_calls": 6,
+    "retries": 0,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.418,
+    "seconds": 0.2,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 0,
+      "cached": 6,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Proxifier": {
+   "system": "Proxifier",
+   "lines": 2000,
+   "gt_templates": 8,
+   "drain": {
+    "GA": 0.017,
+    "PA": 0.0,
+    "templates": 23,
+    "seconds": 0.04
+   },
+   "random": {
+    "GA": 0.5265,
+    "PA": 0.5165,
+    "templates": 16,
+    "rounds": 8,
+    "llm_calls": 56,
+    "retries": 0,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.477,
+    "seconds": 0.3,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 0,
+      "cached": 56,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "HDFS": {
+   "system": "HDFS",
+   "lines": 2000,
+   "gt_templates": 14,
+   "drain": {
+    "GA": 0.9975,
+    "PA": 0.0,
+    "templates": 16,
+    "seconds": 0.05
+   },
+   "random": {
+    "GA": 1.0,
+    "PA": 0.557,
+    "templates": 16,
+    "rounds": 5,
+    "llm_calls": 30,
+    "retries": 3,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.157,
+    "seconds": 0.2,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 0,
+      "cached": 30,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "OpenSSH": {
+   "system": "OpenSSH",
+   "lines": 2000,
+   "gt_templates": 26,
+   "drain": {
+    "GA": 0.7195,
+    "PA": 0.469,
+    "templates": 23,
+    "seconds": 0.04
+   },
+   "random": {
+    "GA": 0.75,
+    "PA": 0.756,
+    "templates": 27,
+    "rounds": 6,
+    "llm_calls": 41,
+    "retries": 6,
+    "literal_fallbacks": 1,
+    "largest_template_share": 0.247,
+    "seconds": 0.2,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 0,
+      "cached": 41,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Zookeeper": {
+   "system": "Zookeeper",
+   "lines": 2000,
+   "gt_templates": 50,
+   "drain": {
+    "GA": 0.9665,
+    "PA": 0.67,
+    "templates": 46,
+    "seconds": 0.03
+   },
+   "random": {
+    "GA": 0.8445,
+    "PA": 0.821,
+    "templates": 149,
+    "rounds": 8,
+    "llm_calls": 58,
+    "retries": 4,
+    "literal_fallbacks": 2,
+    "largest_template_share": 0.157,
+    "seconds": 1.1,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 0,
+      "cached": 58,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "HPC": {
+   "system": "HPC",
+   "lines": 2000,
+   "gt_templates": 46,
+   "drain": {
+    "GA": 0.887,
+    "PA": 0.8865,
+    "templates": 45,
+    "seconds": 0.02
+   },
+   "random": {
+    "GA": 0.8845,
+    "PA": 0.8385,
+    "templates": 45,
+    "rounds": 8,
+    "llm_calls": 54,
+    "retries": 4,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.197,
+    "seconds": 0.3,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 0,
+      "cached": 54,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Spark": {
+   "system": "Spark",
+   "lines": 2000,
+   "gt_templates": 36,
+   "drain": {
+    "GA": 0.9225,
+    "PA": 0.702,
+    "templates": 33,
+    "seconds": 0.04
+   },
+   "random": {
+    "GA": 0.9105,
+    "PA": 0.8995,
+    "templates": 67,
+    "rounds": 6,
+    "llm_calls": 42,
+    "retries": 2,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.1875,
+    "seconds": 0.5,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 0,
+      "cached": 42,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "OpenStack": {
+   "system": "OpenStack",
+   "lines": 2000,
+   "gt_templates": 43,
+   "drain": {
+    "GA": 0.3095,
+    "PA": 0.0185,
+    "templates": 92,
+    "seconds": 0.08
+   },
+   "random": {
+    "GA": 0.5025,
+    "PA": 0.4515,
+    "templates": 144,
+    "rounds": 8,
+    "llm_calls": 55,
+    "retries": 4,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.35,
+    "seconds": 1.0,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 0,
+      "cached": 55,
+      "tokens_in": 0,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "HealthApp": {
+   "system": "HealthApp",
+   "lines": 2000,
+   "gt_templates": 75,
+   "drain": {
+    "GA": 0.696,
+    "PA": 0.7645,
+    "templates": 479,
+    "seconds": 0.08
+   },
+   "random": {
+    "GA": 1.0,
+    "PA": 0.862,
+    "templates": 75,
+    "rounds": 11,
+    "llm_calls": 76,
+    "retries": 1,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.1365,
+    "seconds": 16.7,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 22,
+      "cached": 54,
+      "tokens_in": 7035,
+      "tokens_out": 205
+     }
+    }
+   }
+  },
+  "Hadoop": {
+   "system": "Hadoop",
+   "lines": 2000,
+   "gt_templates": 114,
+   "drain": {
+    "GA": 0.963,
+    "PA": 0.1705,
+    "templates": 102,
+    "seconds": 0.05
+   },
+   "random": {
+    "GA": 0.9975,
+    "PA": 0.5985,
+    "templates": 114,
+    "rounds": 17,
+    "llm_calls": 147,
+    "retries": 22,
+    "literal_fallbacks": 9,
+    "largest_template_share": 0.238,
+    "seconds": 196.7,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 140,
+      "cached": 7,
+      "tokens_in": 50182,
+      "tokens_out": 4525
+     }
+    }
+   }
+  },
+  "Linux": {
+   "system": "Linux",
+   "lines": 2000,
+   "gt_templates": 118,
+   "drain": {
+    "GA": 0.684,
+    "PA": 0.214,
+    "templates": 111,
+    "seconds": 0.04
+   },
+   "random": {
+    "GA": 0.3005,
+    "PA": 0.275,
+    "templates": 116,
+    "rounds": 19,
+    "llm_calls": 151,
+    "retries": 11,
+    "literal_fallbacks": 3,
+    "largest_template_share": 0.3085,
+    "seconds": 128.5,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 150,
+      "cached": 1,
+      "tokens_in": 49464,
+      "tokens_out": 2585
+     }
+    }
+   }
+  }
+ },
+ "model": "qwen3-235b-a22b-instruct-2507"
+}

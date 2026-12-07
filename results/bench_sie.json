@@ -1,0 +1,509 @@
+{
+ "systems": {
+  "Apache": {
+   "system": "Apache",
+   "lines": 2000,
+   "gt_templates": 6,
+   "drain": {
+    "GA": 1.0,
+    "PA": 0.6995,
+    "templates": 6,
+    "seconds": 0.02
+   },
+   "sie": {
+    "GA": 1.0,
+    "PA": 1.0,
+    "templates": 6,
+    "rounds": 2,
+    "llm_calls": 6,
+    "retries": 0,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.418,
+    "seconds": 9.3,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 6,
+      "cached": 0,
+      "tokens_in": 1782,
+      "tokens_out": 62
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 13,
+      "cached": 0,
+      "tokens_in": 7140,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 6,
+      "cached": 0,
+      "tokens_in": 2095,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Proxifier": {
+   "system": "Proxifier",
+   "lines": 2000,
+   "gt_templates": 8,
+   "drain": {
+    "GA": 0.017,
+    "PA": 0.0,
+    "templates": 23,
+    "seconds": 0.04
+   },
+   "sie": {
+    "GA": 0.5265,
+    "PA": 0.5265,
+    "templates": 19,
+    "rounds": 7,
+    "llm_calls": 45,
+    "retries": 0,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.477,
+    "seconds": 42.6,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 45,
+      "cached": 0,
+      "tokens_in": 17499,
+      "tokens_out": 947
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 42,
+      "cached": 387,
+      "tokens_in": 2355,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 45,
+      "cached": 0,
+      "tokens_in": 22830,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "HDFS": {
+   "system": "HDFS",
+   "lines": 2000,
+   "gt_templates": 14,
+   "drain": {
+    "GA": 0.9975,
+    "PA": 0.0,
+    "templates": 16,
+    "seconds": 0.07
+   },
+   "sie": {
+    "GA": 1.0,
+    "PA": 0.4025,
+    "templates": 14,
+    "rounds": 5,
+    "llm_calls": 27,
+    "retries": 1,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.157,
+    "seconds": 61.0,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 27,
+      "cached": 0,
+      "tokens_in": 16078,
+      "tokens_out": 1276
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 15,
+      "cached": 453,
+      "tokens_in": 1763,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 26,
+      "cached": 0,
+      "tokens_in": 14024,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "OpenSSH": {
+   "system": "OpenSSH",
+   "lines": 2000,
+   "gt_templates": 26,
+   "drain": {
+    "GA": 0.7195,
+    "PA": 0.469,
+    "templates": 23,
+    "seconds": 0.04
+   },
+   "sie": {
+    "GA": 0.7485,
+    "PA": 0.8005,
+    "templates": 28,
+    "rounds": 6,
+    "llm_calls": 37,
+    "retries": 1,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.247,
+    "seconds": 44.1,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 13,
+      "cached": 24,
+      "tokens_in": 5527,
+      "tokens_out": 387
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 0,
+      "cached": 491,
+      "tokens_in": 0,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 25,
+      "cached": 11,
+      "tokens_in": 10790,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Zookeeper": {
+   "system": "Zookeeper",
+   "lines": 2000,
+   "gt_templates": 50,
+   "drain": {
+    "GA": 0.9665,
+    "PA": 0.67,
+    "templates": 46,
+    "seconds": 0.03
+   },
+   "sie": {
+    "GA": 0.99,
+    "PA": 0.8705,
+    "templates": 53,
+    "rounds": 8,
+    "llm_calls": 57,
+    "retries": 3,
+    "literal_fallbacks": 1,
+    "largest_template_share": 0.157,
+    "seconds": 60.3,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 56,
+      "cached": 1,
+      "tokens_in": 17528,
+      "tokens_out": 664
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 8,
+      "cached": 504,
+      "tokens_in": 158,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 54,
+      "cached": 0,
+      "tokens_in": 19753,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "HPC": {
+   "system": "HPC",
+   "lines": 2000,
+   "gt_templates": 46,
+   "drain": {
+    "GA": 0.887,
+    "PA": 0.8865,
+    "templates": 45,
+    "seconds": 0.03
+   },
+   "sie": {
+    "GA": 0.9525,
+    "PA": 0.8555,
+    "templates": 46,
+    "rounds": 8,
+    "llm_calls": 50,
+    "retries": 1,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.197,
+    "seconds": 35.2,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 50,
+      "cached": 0,
+      "tokens_in": 14809,
+      "tokens_out": 658
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 8,
+      "cached": 398,
+      "tokens_in": 1999,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 49,
+      "cached": 0,
+      "tokens_in": 16235,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Spark": {
+   "system": "Spark",
+   "lines": 2000,
+   "gt_templates": 36,
+   "drain": {
+    "GA": 0.9225,
+    "PA": 0.702,
+    "templates": 33,
+    "seconds": 0.03
+   },
+   "sie": {
+    "GA": 1.0,
+    "PA": 0.9575,
+    "templates": 36,
+    "rounds": 6,
+    "llm_calls": 44,
+    "retries": 4,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.1875,
+    "seconds": 33.7,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 44,
+      "cached": 0,
+      "tokens_in": 15200,
+      "tokens_out": 549
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 5,
+      "cached": 472,
+      "tokens_in": 116,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 40,
+      "cached": 0,
+      "tokens_in": 16620,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "OpenStack": {
+   "system": "OpenStack",
+   "lines": 2000,
+   "gt_templates": 43,
+   "drain": {
+    "GA": 0.3095,
+    "PA": 0.0185,
+    "templates": 92,
+    "seconds": 0.07
+   },
+   "sie": {
+    "GA": 0.5345,
+    "PA": 0.4315,
+    "templates": 144,
+    "rounds": 8,
+    "llm_calls": 53,
+    "retries": 2,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.35,
+    "seconds": 31.4,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 53,
+      "cached": 0,
+      "tokens_in": 21987,
+      "tokens_out": 884
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 9,
+      "cached": 490,
+      "tokens_in": 316,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 51,
+      "cached": 0,
+      "tokens_in": 23605,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "HealthApp": {
+   "system": "HealthApp",
+   "lines": 2000,
+   "gt_templates": 75,
+   "drain": {
+    "GA": 0.696,
+    "PA": 0.7645,
+    "templates": 479,
+    "seconds": 0.06
+   },
+   "sie": {
+    "GA": 1.0,
+    "PA": 0.7395,
+    "templates": 75,
+    "rounds": 11,
+    "llm_calls": 75,
+    "retries": 0,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.1365,
+    "seconds": 40.5,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 75,
+      "cached": 0,
+      "tokens_in": 23708,
+      "tokens_out": 898
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 13,
+      "cached": 493,
+      "tokens_in": 1550,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 75,
+      "cached": 0,
+      "tokens_in": 28617,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Hadoop": {
+   "system": "Hadoop",
+   "lines": 2000,
+   "gt_templates": 114,
+   "drain": {
+    "GA": 0.963,
+    "PA": 0.1705,
+    "templates": 102,
+    "seconds": 0.07
+   },
+   "sie": {
+    "GA": 0.9925,
+    "PA": 0.628,
+    "templates": 116,
+    "rounds": 16,
+    "llm_calls": 123,
+    "retries": 4,
+    "literal_fallbacks": 1,
+    "largest_template_share": 0.238,
+    "seconds": 111.8,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 109,
+      "cached": 14,
+      "tokens_in": 39906,
+      "tokens_out": 2016
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 30,
+      "cached": 575,
+      "tokens_in": 1629,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 88,
+      "cached": 31,
+      "tokens_in": 42023,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Linux": {
+   "system": "Linux",
+   "lines": 2000,
+   "gt_templates": 118,
+   "drain": {
+    "GA": 0.684,
+    "PA": 0.214,
+    "templates": 111,
+    "seconds": 0.03
+   },
+   "sie": {
+    "GA": 0.298,
+    "PA": 0.289,
+    "templates": 114,
+    "rounds": 19,
+    "llm_calls": 139,
+    "retries": 2,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.3085,
+    "seconds": 85.1,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 139,
+      "cached": 0,
+      "tokens_in": 42524,
+      "tokens_out": 1397
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 53,
+      "cached": 589,
+      "tokens_in": 1354,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 137,
+      "cached": 0,
+      "tokens_in": 45909,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "BGL": {
+   "system": "BGL",
+   "lines": 2000,
+   "gt_templates": 120,
+   "drain": {
+    "GA": 0.9685,
+    "PA": 0.8995,
+    "templates": 105,
+    "seconds": 0.05
+   },
+   "sie": {
+    "GA": 0.999,
+    "PA": 0.9615,
+    "templates": 121,
+    "rounds": 17,
+    "llm_calls": 126,
+    "retries": 2,
+    "literal_fallbacks": 0,
+    "largest_template_share": 0.3605,
+    "seconds": 122.5,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 126,
+      "cached": 0,
+      "tokens_in": 41592,
+      "tokens_out": 2237
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 67,
+      "cached": 583,
+      "tokens_in": 1456,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 124,
+      "cached": 0,
+      "tokens_in": 49602,
+      "tokens_out": 0
+     }
+    }
+   }
+  }
+ },
+ "model": "qwen3-235b-a22b-instruct-2507"
+}
