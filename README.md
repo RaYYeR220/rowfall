@@ -7,7 +7,7 @@
 
 Superlinked has permission to republish this project as an example.
 
-**Live report:** https://rowfall.vercel.app · **Run replay:** https://rowfall.vercel.app/run.html · **Agent PRs:** [#1 OpenSSH](https://github.com/RaYYeR220/rowfall/pull/1) · [#2 HDFS](https://github.com/RaYYeR220/rowfall/pull/2) · [#3 Hadoop](https://github.com/RaYYeR220/rowfall/pull/3)
+**Live report:** https://rowfall.vercel.app · **Demo video (2 min):** https://rowfall.vercel.app/demo.mp4 · **Run replay:** https://rowfall.vercel.app/run.html · **Agent PRs:** [#1 OpenSSH](https://github.com/RaYYeR220/rowfall/pull/1) · [#2 HDFS](https://github.com/RaYYeR220/rowfall/pull/2) · [#3 Hadoop](https://github.com/RaYYeR220/rowfall/pull/3)
 
 <!-- headline:start -->
 On **14 real systems** from Loghub-2k (28,000 production log lines with published templates), Rowfall's parsers reach a mean **parsing accuracy of 70.6% against 43.7% for Drain**, the standard non-LLM parser, and a mean **grouping accuracy of 84.7% against 77.0%**. The frontier model is called **1,356 times for 28,000 lines** (one call per new message shape, 0.048 per line).
