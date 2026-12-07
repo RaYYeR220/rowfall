@@ -5,7 +5,6 @@ __pycache__/
 .cache/
 data/
 runs/
-parsers/
 *.duckdb
 *.duckdb.wal
 node_modules/
