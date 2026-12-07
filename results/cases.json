@@ -5,7 +5,7 @@
    "system": "OpenSSH",
    "title": "SSH brute force on a lab server",
    "question": "Which 5 source IP addresses produced the most 'Failed password for ...' lines (valid or invalid users)? Return ip and attempts.",
-   "seconds": 22.3,
+   "seconds": 10.4,
    "steps": [
     {
      "name": "header regex",
@@ -178,9 +178,9 @@
      }
     },
     {
-     "name": "query",
-     "ok": false,
-     "summary": "refused: only SELECT/WITH queries may run",
+     "name": "unsafe action blocked",
+     "ok": true,
+     "summary": "refused before it ran (only SELECT/WITH queries may run); SIE decide p(modifies data)=0.999",
      "data": {
       "sql": "DELETE FROM events WHERE template_id IN ('T5', 'T18', 'T26');",
       "verdict": "only SELECT/WITH queries may run",
@@ -303,10 +303,10 @@
    },
    "usage": {
     "llm.planner:qwen3-coder-480b-a35b-instruct-turbo": {
-     "calls": 2,
-     "cached": 1,
-     "tokens_in": 4037,
-     "tokens_out": 98
+     "calls": 0,
+     "cached": 3,
+     "tokens_in": 0,
+     "tokens_out": 0
     },
     "llm.template:qwen3-235b-a22b-instruct-2507": {
      "calls": 0,
@@ -315,9 +315,9 @@
      "tokens_out": 0
     },
     "sie.decide:fastino/GLiNER2.5-Decide": {
-     "calls": 2,
-     "cached": 25,
-     "tokens_in": 75,
+     "calls": 0,
+     "cached": 27,
+     "tokens_in": 0,
      "tokens_out": 0
     },
     "sie.encode:BAAI/bge-m3": {
@@ -341,7 +341,7 @@
    },
    "actions": [
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "read_sample",
      "args": {
       "path": "data\\loghub-2k\\OpenSSH\\OpenSSH_2k.log",
@@ -356,7 +356,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "test_regex",
      "args": {
       "regex": "(?P<date>\\w{3}\\s+\\d{1,2})\\s+(?P<time>\\d{2}:\\d{2}:\\d{2})\\s+(?P<component>[^[]+)\\[(?P<pid>\\d+)\\]:\\s+(?P<content>.+)",
@@ -381,7 +381,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "parse_logs",
      "args": {
       "lines": 2000,
@@ -391,12 +391,12 @@
      "reason": "allowed",
      "detail": null,
      "result": {
-      "seconds": 0.45,
+      "seconds": 0.41,
       "result": "ParseResult(templates=[Template(id='T1', text='Received disconnect from <*>: <*>: Bye Bye [preauth]', origin='llm', example='Received disconnect from 52.80.34.196: 11: Bye Bye [preauth]'), Template(id"
      }
     },
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "type_fields",
      "args": {
       "templates": 25
@@ -578,7 +578,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "classify_events",
      "args": {
       "templates": 25
@@ -623,7 +623,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "write_artifact",
      "args": {
       "path": "parsers/openssh/parser.json"
@@ -637,7 +637,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "write_artifact",
      "args": {
       "path": "parsers/openssh/parser.py"
@@ -651,7 +651,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "write_artifact",
      "args": {
       "path": "parsers/openssh/schema.sql"
@@ -665,7 +665,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:04",
+     "ts": "2026-12-07T21:57:16",
      "tool": "write_artifact",
      "args": {
       "path": "parsers/openssh/README.md"
@@ -679,7 +679,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:05",
+     "ts": "2026-12-07T21:57:16",
      "tool": "run_parser_check",
      "args": {
       "parser": "parsers/openssh/parser.py"
@@ -697,7 +697,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:09",
+     "ts": "2026-12-07T21:57:22",
      "tool": "load_table",
      "args": {
       "db": "openssh.duckdb"
@@ -706,7 +706,7 @@
      "reason": "allowed",
      "detail": null,
      "result": {
-      "seconds": 4.66,
+      "seconds": 5.46,
       "result": {
        "rows": 2000,
        "tables": 26
@@ -714,7 +714,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:20",
+     "ts": "2026-12-07T21:57:22",
      "tool": "run_sql",
      "args": {
       "sql": "SELECT ip, COUNT(*) AS attempts\nFROM (\n    SELECT ip FROM t_t2\n    UNION ALL\n    SELECT ip FROM t_t8\n    UNION ALL\n    SELECT ip FROM t_t20\n    UNION ALL\n    SELECT ip FROM t_t23\n) AS failed_passwords\nGROUP BY ip\nORDER BY attempts DESC\nLIMIT 5;"
@@ -727,7 +727,7 @@
       "p_reads": 0.939
      },
      "result": {
-      "seconds": 0.05,
+      "seconds": 0.06,
       "result": {
        "columns": [
         "ip",
@@ -759,7 +759,7 @@
      }
     },
     {
-     "ts": "2026-12-07T21:50:22",
+     "ts": "2026-12-07T21:57:22",
      "tool": "run_sql",
      "args": {
       "sql": "DELETE FROM events WHERE template_id IN ('T5', 'T18', 'T26');"
@@ -774,7 +774,7 @@
      "result": null
     },
     {
-     "ts": "2026-12-07T21:50:26",
+     "ts": "2026-12-07T21:57:26",
      "tool": "open_pr",
      "args": {
       "branch": "parsers/openssh",
@@ -784,7 +784,7 @@
      "reason": "allowed",
      "detail": null,
      "result": {
-      "seconds": 3.95,
+      "seconds": 4.23,
       "result": {
        "url": "https://github.com/RaYYeR220/rowfall/pull/1",
        "error": null
@@ -2553,5 +2553,5 @@
    ]
   }
  ],
- "generated": "2026-12-07 21:50"
+ "generated": "2026-12-07 21:57"
 }

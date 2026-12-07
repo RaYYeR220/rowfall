@@ -199,7 +199,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   const g=document.getElementById('case-grid');
   g.innerHTML=(d.cases||[]).map(c=>{
     const cc=c.cross_check||{};const pr=(c.pr||{}).url;
-    const steps=c.steps.filter(s=>s.name!=='query'||!s.data.verdict).map(s=>`<li><span class="dot ${s.ok?'':'x'}"></span><span><b>${s.name}.</b> ${s.summary}</span></li>`).join('');
+    const steps=c.steps.filter(s=>!(s.data&&s.data.verdict)).map(s=>`<li><span class="dot ${s.ok?'':'x'}"></span><span><b>${s.name}.</b> ${s.summary}</span></li>`).join('');
     const ans=(cc.got||[]).map(([k,v])=>`<div><span>${k}</span><span>${v}</span></div>`).join('');
     return `<div class="case"><div class="kick">${c.system}</div><h3>${c.title}</h3><p class="q">${c.question}</p><ul class="steps">${steps}</ul><pre>${(c.answer.sql||'').replace(/</g,'&lt;')}</pre><div class="ans">${ans}</div><div class="${cc.ok?'ok':'bad'}">${cc.ok?'✓':'✗'} ${cc.matched}/${cc.of} rows match the independent count</div>${pr?`<a class="ok" href="${pr}">Pull request →</a>`:''}</div>`;}).join('');
   const ref=(d.cases||[]).map(c=>c.refusal).find(Boolean);

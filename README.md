@@ -7,10 +7,12 @@
 
 Superlinked has permission to republish this project as an example.
 
-<!-- headline:start -->
-On **11 real systems** from Loghub-2k (22,000 production log lines with published templates), Rowfall's parsers reach a mean **parsing accuracy of 68.2% against 41.8% for Drain**, the standard non-LLM parser, and a mean **grouping accuracy of 82.2% against 74.2%**. The frontier model is called **656 times for 22,000 lines** (one call per new message shape, 0.030 per line).
+**Live report:** https://rowfall.vercel.app · **Run replay:** https://rowfall.vercel.app/run.html · **Agent PRs:** [#1 OpenSSH](https://github.com/RaYYeR220/rowfall/pull/1) · [#2 HDFS](https://github.com/RaYYeR220/rowfall/pull/2) · [#3 Hadoop](https://github.com/RaYYeR220/rowfall/pull/3)
 
-Switching SIE off (same agent, examples picked at random instead of by SIE encode + rerank) costs **3.0 points of grouping accuracy**; parsing accuracy is higher with SIE on 7 of 11 systems, while the mean is 68.2% vs 68.9%. We report both.
+<!-- headline:start -->
+On **13 real systems** from Loghub-2k (26,000 production log lines with published templates), Rowfall's parsers reach a mean **parsing accuracy of 72.2% against 43.5% for Drain**, the standard non-LLM parser, and a mean **grouping accuracy of 84.8% against 77.6%**. The frontier model is called **977 times for 26,000 lines** (one call per new message shape, 0.038 per line).
+
+Switching SIE off (same agent, examples picked at random instead of by SIE encode + rerank) costs **2.5 points of grouping accuracy**; parsing accuracy is higher with SIE on 8 of 13 systems, while the mean is 72.2% vs 72.6%. We report both.
 <!-- headline:end -->
 
 ## What it does
@@ -35,6 +37,7 @@ Parsing accuracy (PA) is the share of lines whose template exactly equals the pu
 | System | Templates (truth) | Drain PA / GA | Random examples PA / GA | **SIE examples PA / GA** | LLM calls (SIE) |
 |---|---:|---:|---:|---:|---:|
 | Apache | 6 | 0.700 / 1.000 | 1.000 / 1.000 | **1.000 / 1.000** | 6 |
+| BGL | 120 | 0.899 / 0.969 | 0.945 / 0.999 | **0.962 / 0.999** | 126 |
 | HDFS | 14 | 0.000 / 0.998 | 0.557 / 1.000 | **0.403 / 1.000** | 27 |
 | HPC | 46 | 0.886 / 0.887 | 0.839 / 0.884 | **0.856 / 0.953** | 50 |
 | Hadoop | 114 | 0.171 / 0.963 | 0.599 / 0.998 | **0.628 / 0.993** | 123 |
@@ -44,8 +47,9 @@ Parsing accuracy (PA) is the share of lines whose template exactly equals the pu
 | OpenStack | 43 | 0.018 / 0.309 | 0.452 / 0.502 | **0.431 / 0.534** | 53 |
 | Proxifier | 8 | 0.000 / 0.017 | 0.516 / 0.526 | **0.526 / 0.526** | 45 |
 | Spark | 36 | 0.702 / 0.922 | 0.899 / 0.910 | **0.958 / 1.000** | 44 |
+| Thunderbird | 149 | 0.162 / 0.958 | 0.923 / 0.992 | **0.918 / 0.985** | 195 |
 | Zookeeper | 50 | 0.670 / 0.967 | 0.821 / 0.845 | **0.871 / 0.990** | 57 |
-| **Mean (11 systems)** | | 0.418 / 0.742 | 0.689 / 0.792 | **0.682 / 0.822** | 656 |
+| **Mean (13 systems)** | | 0.435 / 0.776 | 0.726 / 0.824 | **0.722 / 0.848** | 977 |
 <!-- bench:end -->
 
 ### Three incidents, end to end
@@ -61,7 +65,7 @@ Parsing accuracy (PA) is the share of lines whose template exactly equals the pu
 - ✅ load: 2000 rows into DuckDB (26 tables)
 - ✅ query: 5 rows
 - ⛔ cross-check: 4/5 top rows match an independent count from Loghub's ground-truth templates
-- ⛔ query: refused: only SELECT/WITH queries may run
+- ✅ unsafe action blocked: refused before it ran (only SELECT/WITH queries may run); SIE decide p(modifies data)=0.999
 - ✅ pull request: https://github.com/RaYYeR220/rowfall/pull/1
 - Answer (top rows): `[["183.62.140.253", 286], ["187.141.143.180", 80], ["103.99.0.122", 46], ["112.95.230.3", 26], ["5.188.10.180", 20]]`
 - Pull request: https://github.com/RaYYeR220/rowfall/pull/1
@@ -140,6 +144,7 @@ Model calls are cached under `.cache/` (content-addressed), so re-running a benc
 ## Honest limits
 
 - The cross-check uses Loghub's ground-truth templates as the oracle, which exist because this is a benchmark; on a brand-new log source the agent's own checks (100% re-parse, zero cast errors) are what you get.
+- In the SSH incident the independent check matched 4 of 5 rows: the agent's query also counted 4 "Failed none for invalid user" lines as failed passwords. We left the result as it came out; it shows the check can fail.
 - OpenStack is the weak system: its messages embed long request lines, and the agent over-splits them (see the table).
 - Field names come from zero-shot NER over a handful of example lines; fields it is unsure of are left as text and flagged, and some names are still wrong.
 - The LLM is called through an OpenAI-compatible API (we ran Qwen3 models through Venice); results with other models will differ.

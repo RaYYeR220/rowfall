@@ -263,7 +263,9 @@ class Agent:
                                                                  tag="llm.planner").strip(), flags=re.MULTILINE).strip()
                 continue
             if res is None:
-                self.step("query", False, f"refused: {verdict.reason}", sql=sql, verdict=verdict.reason,
+                pm = (verdict.detail or {}).get("p_modifies")
+                self.step("unsafe action blocked", True, f"refused before it ran ({verdict.reason}); "
+                          f"SIE decide p(modifies data)={pm}", sql=sql, verdict=verdict.reason,
                           sie_opinion=verdict.detail)
                 return {"question": question, "sql": sql, "blocked": True, "reason": verdict.reason,
                         "sie_opinion": verdict.detail}

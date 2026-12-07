@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowfall: agent run replay</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f0c;--fg:#ecebe4;--mut:#8d8f86;--acc:#d4ff5a;--bad:#ff7a59;--line:rgba(236,235,228,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.6}
+header{font-family:Manrope,sans-serif;display:flex;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--line);color:var(--mut);font-size:14px}
+header b{color:var(--fg);font-weight:500}
+#t{padding:26px 32px 120px;white-space:pre-wrap;max-width:1300px}
+.h{color:var(--fg);font-weight:500;margin-top:18px;display:block}
+.ok{color:var(--acc)}.x{color:var(--bad)}.m{color:var(--mut)}
+.sql{color:#cfd0c6;display:block;border-left:2px solid var(--line);padding-left:14px;margin:6px 0}
+.cur{display:inline-block;width:9px;height:17px;background:var(--acc);vertical-align:-3px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+</style>
+</head>
+<body>
+<header><span><b>rowfall</b> · python -m rowfall.run --approve Yehor</span><span>replay of the recorded run (results/cases.json)</span></header>
+<div id="t"></div>
+<script>
+const t=document.getElementById('t');
+const speed=new URLSearchParams(location.search).get('speed')||1;
+function line(html,cls){const s=document.createElement('span');s.className=cls||'';s.innerHTML=html+'\n';t.appendChild(s);window.scrollTo(0,document.body.scrollHeight);}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const wait=ms=>new Promise(r=>setTimeout(r,ms/speed));
+fetch('data.json').then(r=>r.json()).then(async d=>{
+  for(const c of d.cases){
+    line(`=== ${esc(c.title)} (${c.system}) ===`,'h');
+    line(`question: ${esc(c.question)}`,'m');await wait(700);
+    for(const s of c.steps){
+      if(s.data&&s.data.verdict){
+        line(`\n--- request: ${esc(c.refusal?c.refusal.question:'')}`,'m');await wait(600);
+        line(`planner wrote: ${esc(s.data.sql)}`,'sql');await wait(500);
+        line(`[blocked] run_sql: ${esc(s.data.verdict)}   (SIE decide p(modifies data) = ${s.data.sie_opinion?s.data.sie_opinion.p_modifies:'?'})`,'x');await wait(900);continue;}
+      line(`${s.ok?'OK':'XX'}  ${esc(s.name)}: ${esc(s.summary)}`,s.ok?'ok':'x');
+      if(s.name==='query'&&s.data&&s.data.sql){await wait(300);line(esc(s.data.sql),'sql');
+        const rows=(s.data.result&&s.data.result.rows||[]).slice(0,5).map(r=>'  '+r.join('  ')).join('\n');line(esc(rows),'m');}
+      await wait(s.name==='templates'?900:520);
+    }
+    await wait(900);
+  }
+  line('\nwrote results/cases.json','m');
+  const cur=document.createElement('span');cur.className='cur';t.appendChild(cur);
+});
+</script>
+</body>
+</html>
