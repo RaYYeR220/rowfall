@@ -503,6 +503,90 @@
      }
     }
    }
+  },
+  "Thunderbird": {
+   "system": "Thunderbird",
+   "lines": 2000,
+   "gt_templates": 149,
+   "drain": {
+    "GA": 0.9575,
+    "PA": 0.1615,
+    "templates": 179,
+    "seconds": 0.03
+   },
+   "sie": {
+    "GA": 0.985,
+    "PA": 0.918,
+    "templates": 156,
+    "rounds": 25,
+    "llm_calls": 195,
+    "retries": 7,
+    "literal_fallbacks": 1,
+    "largest_template_share": 0.4095,
+    "seconds": 185.5,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 195,
+      "cached": 0,
+      "tokens_in": 63417,
+      "tokens_out": 2406
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 63,
+      "cached": 699,
+      "tokens_in": 1339,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 188,
+      "cached": 0,
+      "tokens_in": 64762,
+      "tokens_out": 0
+     }
+    }
+   }
+  },
+  "Mac": {
+   "system": "Mac",
+   "lines": 2000,
+   "gt_templates": 341,
+   "drain": {
+    "GA": 0.6945,
+    "PA": 0.4565,
+    "templates": 299,
+    "seconds": 0.04
+   },
+   "sie": {
+    "GA": 0.8335,
+    "PA": 0.5055,
+    "templates": 350,
+    "rounds": 46,
+    "llm_calls": 379,
+    "retries": 23,
+    "literal_fallbacks": 7,
+    "largest_template_share": 0.0355,
+    "seconds": 594.3,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 375,
+      "cached": 4,
+      "tokens_in": 159072,
+      "tokens_out": 10491
+     },
+     "sie.encode:BAAI/bge-m3": {
+      "calls": 218,
+      "cached": 895,
+      "tokens_in": 6384,
+      "tokens_out": 0
+     },
+     "sie.score:Qwen/Qwen3-Reranker-0.6B": {
+      "calls": 356,
+      "cached": 0,
+      "tokens_in": 203921,
+      "tokens_out": 0
+     }
+    }
+   }
   }
  },
  "model": "qwen3-235b-a22b-instruct-2507"

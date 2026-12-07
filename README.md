@@ -10,9 +10,9 @@ Superlinked has permission to republish this project as an example.
 **Live report:** https://rowfall.vercel.app · **Run replay:** https://rowfall.vercel.app/run.html · **Agent PRs:** [#1 OpenSSH](https://github.com/RaYYeR220/rowfall/pull/1) · [#2 HDFS](https://github.com/RaYYeR220/rowfall/pull/2) · [#3 Hadoop](https://github.com/RaYYeR220/rowfall/pull/3)
 
 <!-- headline:start -->
-On **13 real systems** from Loghub-2k (26,000 production log lines with published templates), Rowfall's parsers reach a mean **parsing accuracy of 72.2% against 43.5% for Drain**, the standard non-LLM parser, and a mean **grouping accuracy of 84.8% against 77.6%**. The frontier model is called **977 times for 26,000 lines** (one call per new message shape, 0.038 per line).
+On **14 real systems** from Loghub-2k (28,000 production log lines with published templates), Rowfall's parsers reach a mean **parsing accuracy of 70.6% against 43.7% for Drain**, the standard non-LLM parser, and a mean **grouping accuracy of 84.7% against 77.0%**. The frontier model is called **1,356 times for 28,000 lines** (one call per new message shape, 0.048 per line).
 
-Switching SIE off (same agent, examples picked at random instead of by SIE encode + rerank) costs **2.5 points of grouping accuracy**; parsing accuracy is higher with SIE on 8 of 13 systems, while the mean is 72.2% vs 72.6%. We report both.
+Switching SIE off (same agent, examples picked at random instead of by SIE encode + rerank) costs **2.3 points of grouping accuracy**; parsing accuracy is higher with SIE on 9 of 14 systems, while the mean is 70.6% vs 71.0%. We report both.
 <!-- headline:end -->
 
 ## What it does
@@ -43,13 +43,14 @@ Parsing accuracy (PA) is the share of lines whose template exactly equals the pu
 | Hadoop | 114 | 0.171 / 0.963 | 0.599 / 0.998 | **0.628 / 0.993** | 123 |
 | HealthApp | 75 | 0.764 / 0.696 | 0.862 / 1.000 | **0.740 / 1.000** | 75 |
 | Linux | 118 | 0.214 / 0.684 | 0.275 / 0.300 | **0.289 / 0.298** | 139 |
+| Mac | 341 | 0.457 / 0.695 | 0.494 / 0.824 | **0.505 / 0.834** | 379 |
 | OpenSSH | 26 | 0.469 / 0.720 | 0.756 / 0.750 | **0.800 / 0.749** | 37 |
 | OpenStack | 43 | 0.018 / 0.309 | 0.452 / 0.502 | **0.431 / 0.534** | 53 |
 | Proxifier | 8 | 0.000 / 0.017 | 0.516 / 0.526 | **0.526 / 0.526** | 45 |
 | Spark | 36 | 0.702 / 0.922 | 0.899 / 0.910 | **0.958 / 1.000** | 44 |
 | Thunderbird | 149 | 0.162 / 0.958 | 0.923 / 0.992 | **0.918 / 0.985** | 195 |
 | Zookeeper | 50 | 0.670 / 0.967 | 0.821 / 0.845 | **0.871 / 0.990** | 57 |
-| **Mean (13 systems)** | | 0.435 / 0.776 | 0.726 / 0.824 | **0.722 / 0.848** | 977 |
+| **Mean (14 systems)** | | 0.437 / 0.770 | 0.710 / 0.824 | **0.706 / 0.847** | 1356 |
 <!-- bench:end -->
 
 ### Three incidents, end to end

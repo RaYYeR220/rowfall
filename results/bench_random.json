@@ -329,6 +329,96 @@
      }
     }
    }
+  },
+  "BGL": {
+   "system": "BGL",
+   "lines": 2000,
+   "gt_templates": 120,
+   "drain": {
+    "GA": 0.9685,
+    "PA": 0.8995,
+    "templates": 105,
+    "seconds": 0.03
+   },
+   "random": {
+    "GA": 0.999,
+    "PA": 0.945,
+    "templates": 121,
+    "rounds": 17,
+    "llm_calls": 136,
+    "retries": 10,
+    "literal_fallbacks": 3,
+    "largest_template_share": 0.3605,
+    "seconds": 125.7,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 134,
+      "cached": 2,
+      "tokens_in": 45198,
+      "tokens_out": 2405
+     }
+    }
+   }
+  },
+  "Thunderbird": {
+   "system": "Thunderbird",
+   "lines": 2000,
+   "gt_templates": 149,
+   "drain": {
+    "GA": 0.9575,
+    "PA": 0.1615,
+    "templates": 179,
+    "seconds": 0.03
+   },
+   "random": {
+    "GA": 0.992,
+    "PA": 0.923,
+    "templates": 161,
+    "rounds": 25,
+    "llm_calls": 196,
+    "retries": 11,
+    "literal_fallbacks": 2,
+    "largest_template_share": 0.4095,
+    "seconds": 213.8,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 196,
+      "cached": 0,
+      "tokens_in": 62358,
+      "tokens_out": 3166
+     }
+    }
+   }
+  },
+  "Mac": {
+   "system": "Mac",
+   "lines": 2000,
+   "gt_templates": 341,
+   "drain": {
+    "GA": 0.6945,
+    "PA": 0.4565,
+    "templates": 299,
+    "seconds": 0.07
+   },
+   "random": {
+    "GA": 0.8235,
+    "PA": 0.494,
+    "templates": 364,
+    "rounds": 47,
+    "llm_calls": 394,
+    "retries": 32,
+    "literal_fallbacks": 6,
+    "largest_template_share": 0.0355,
+    "seconds": 698.4,
+    "usage": {
+     "llm.template:qwen3-235b-a22b-instruct-2507": {
+      "calls": 393,
+      "cached": 1,
+      "tokens_in": 144125,
+      "tokens_out": 12462
+     }
+    }
+   }
   }
  },
  "model": "qwen3-235b-a22b-instruct-2507"
