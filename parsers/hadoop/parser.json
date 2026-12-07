@@ -1,0 +1,3677 @@
+{
+ "system": "Hadoop",
+ "header_regex": "^(?P<date>\\d{4}-\\d{2}-\\d{2})\\s+(?P<time>\\d{2}:\\d{2}:\\d{2},\\d{3})\\s+(?P<level>[A-Z]+)\\s+\\[(?P<component>[^\\]]+)\\]\\s+(?P<pid>[^:]+):\\s*(?P<content>.*)$",
+ "templates": [
+  {
+   "id": "T1",
+   "template": "Address change detected. Old: <*>:<*> New: <*>:<*>",
+   "regex": "^\\s*Address\\s+change\\s+detected\\.\\s+Old:\\s+(\\S+?):(\\S+?)\\s+New:\\s+(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Address\\s+change\\s+detected\\.\\s+Old:\\s+(.*?):(.*?)\\s+New:\\s+(.*?):(.*?)\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "version",
+     "type": "VARCHAR",
+     "label": "version",
+     "score": 0.6,
+     "status": "typed",
+     "examples": [
+      "msra-sa-41/10.190.173.170",
+      "msra-sa-41/10.190.173.170",
+      "msra-sa-41/10.190.173.170"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "9000",
+      "9000",
+      "9000"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "version_2",
+     "type": "VARCHAR",
+     "label": "version",
+     "score": 0.519,
+     "status": "typed",
+     "examples": [
+      "msra-sa-41",
+      "msra-sa-41",
+      "msra-sa-41"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "9000",
+      "9000",
+      "9000"
+     ]
+    }
+   ],
+   "lines": 476
+  },
+  {
+   "id": "T2",
+   "template": "Failed to renew lease for [<*>] for <*> seconds. Will retry shortly ...",
+   "regex": "^\\s*Failed\\s+to\\s+renew\\s+lease\\s+for\\s+\\[(\\S+?)\\]\\s+for\\s+(\\S+?)\\s+seconds\\.\\s+Will\\s+retry\\s+shortly\\s+\\.\\.\\.\\s*$",
+   "loose_regex": "^\\s*Failed\\s+to\\s+renew\\s+lease\\s+for\\s+\\[(.*?)\\]\\s+for\\s+(.*?)\\s+seconds\\.\\s+Will\\s+retry\\s+shortly\\s+\\.\\.\\.\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "DFSClient_NONMAPREDUCE_1537864556_1",
+      "DFSClient_NONMAPREDUCE_1537864556_1",
+      "DFSClient_NONMAPREDUCE_1537864556_1"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "30",
+      "31",
+      "32"
+     ]
+    }
+   ],
+   "lines": 326
+  },
+  {
+   "id": "T3",
+   "template": "Progress of TaskAttempt <*> is : <*>",
+   "regex": "^\\s*Progress\\s+of\\s+TaskAttempt\\s+(\\S+?)\\s+is\\s+:\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Progress\\s+of\\s+TaskAttempt\\s+(.*?)\\s+is\\s+:\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "0.023958297",
+      "0.065791264",
+      "0.05713628"
+     ]
+    }
+   ],
+   "lines": 289
+  },
+  {
+   "id": "T4",
+   "template": "ERROR IN CONTACTING RM.",
+   "regex": "^\\s*ERROR\\s+IN\\s+CONTACTING\\s+RM\\.\\s*$",
+   "loose_regex": "^\\s*ERROR\\s+IN\\s+CONTACTING\\s+RM\\.\\s*$",
+   "event_kind": "network or connection error",
+   "is_failure": true,
+   "columns": [],
+   "lines": 147
+  },
+  {
+   "id": "T5",
+   "template": "Retrying connect to server: <*>:<*>. Already tried <*> time(s); retry policy is RetryUpToMaximumCountWithFixedSleep(maxRetries=<*>, sleepTime=<*> MILLISECONDS)",
+   "regex": "^\\s*Retrying\\s+connect\\s+to\\s+server:\\s+(\\S+?):(\\S+?)\\.\\s+Already\\s+tried\\s+(\\S+?)\\s+time\\(s\\);\\s+retry\\s+policy\\s+is\\s+RetryUpToMaximumCountWithFixedSleep\\(maxRetries=(\\S+?),\\s+sleepTime=(\\S+?)\\s+MILLISECONDS\\)\\s*$",
+   "loose_regex": "^\\s*Retrying\\s+connect\\s+to\\s+server:\\s+(.*?):(.*?)\\.\\s+Already\\s+tried\\s+(.*?)\\s+time\\(s\\);\\s+retry\\s+policy\\s+is\\s+RetryUpToMaximumCountWithFixedSleep\\(maxRetries=(.*?),\\s+sleepTime=(.*?)\\s+MILLISECONDS\\)\\s*$",
+   "event_kind": "network or connection error",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "msra-sa-41",
+      "msra-sa-41",
+      "msra-sa-41"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "8030",
+      "8030",
+      "8030"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "10",
+      "10",
+      "10"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_5",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1000",
+      "1000",
+      "1000"
+     ]
+    }
+   ],
+   "lines": 146
+  },
+  {
+   "id": "T6",
+   "template": "Recalculating schedule, headroom=<memory:<*>, vCores:<*>>",
+   "regex": "^\\s*Recalculating\\s+schedule,\\s+headroom=<memory:(\\S+?),\\s+vCores:(\\S+?)>\\s*$",
+   "loose_regex": "^\\s*Recalculating\\s+schedule,\\s+headroom=<memory:(.*?),\\s+vCores:(.*?)>\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "bytes",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.529,
+     "status": "typed",
+     "examples": [
+      "10240",
+      "10240",
+      "8192"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "-17",
+      "-17",
+      "-19"
+     ]
+    }
+   ],
+   "lines": 131
+  },
+  {
+   "id": "T7",
+   "template": "Reduce slow start threshold not met. completedMapsForReduceSlowstart <*>",
+   "regex": "^\\s*Reduce\\s+slow\\s+start\\s+threshold\\s+not\\s+met\\.\\s+completedMapsForReduceSlowstart\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Reduce\\s+slow\\s+start\\s+threshold\\s+not\\s+met\\.\\s+completedMapsForReduceSlowstart\\s+(.*?)\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "1",
+      "1"
+     ]
+    }
+   ],
+   "lines": 130
+  },
+  {
+   "id": "T8",
+   "template": "Resolved <*> to /default-rack",
+   "regex": "^\\s*Resolved\\s+(\\S+?)\\s+to\\s+/default\\-rack\\s*$",
+   "loose_regex": "^\\s*Resolved\\s+(.*?)\\s+to\\s+/default\\-rack\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "MSRA-SA-39.fareast.corp.microsoft.com",
+      "MSRA-SA-41.fareast.corp.microsoft.com",
+      "MSRA-SA-39.fareast.corp.microsoft.com"
+     ]
+    }
+   ],
+   "lines": 39
+  },
+  {
+   "id": "T9",
+   "template": "<*> TaskAttempt Transitioned from NEW to UNASSIGNED",
+   "regex": "^\\s*(\\S+?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+NEW\\s+to\\s+UNASSIGNED\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+NEW\\s+to\\s+UNASSIGNED\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0",
+      "attempt_1445144423722_0020_m_000002_0"
+     ]
+    }
+   ],
+   "lines": 14
+  },
+  {
+   "id": "T10",
+   "template": "getResources() for application_<*>: ask=<*> release= <*> newContainers=<*> finishedContainers=<*> resourcelimit=<memory:<*>, vCores:<*>> knownNMs=<*>",
+   "regex": "^\\s*getResources\\(\\)\\s+for\\s+application_(\\S+?):\\s+ask=(\\S+?)\\s+release=\\s+(\\S+?)\\s+newContainers=(\\S+?)\\s+finishedContainers=(\\S+?)\\s+resourcelimit=<memory:(\\S+?),\\s+vCores:(\\S+?)>\\s+knownNMs=(\\S+?)\\s*$",
+   "loose_regex": "^\\s*getResources\\(\\)\\s+for\\s+application_(.*?):\\s+ask=(.*?)\\s+release=\\s+(.*?)\\s+newContainers=(.*?)\\s+finishedContainers=(.*?)\\s+resourcelimit=<memory:(.*?),\\s+vCores:(.*?)>\\s+knownNMs=(.*?)\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020",
+      "1445144423722_0020",
+      "1445144423722_0020"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "4",
+      "4",
+      "4"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_5",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 5,
+     "column": "bytes",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.529,
+     "status": "typed",
+     "examples": [
+      "10240",
+      "7168",
+      "4096"
+     ]
+    },
+    {
+     "slot": 6,
+     "column": "value_6",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "-17",
+      "-20",
+      "-23"
+     ]
+    },
+    {
+     "slot": 7,
+     "column": "value_7",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "4",
+      "4",
+      "4"
+     ]
+    }
+   ],
+   "lines": 12
+  },
+  {
+   "id": "T11",
+   "template": "After Scheduling: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>",
+   "regex": "^\\s*After\\s+Scheduling:\\s+PendingReds:(\\S+?)\\s+ScheduledMaps:(\\S+?)\\s+ScheduledReds:(\\S+?)\\s+AssignedMaps:(\\S+?)\\s+AssignedReds:(\\S+?)\\s+CompletedMaps:(\\S+?)\\s+CompletedReds:(\\S+?)\\s+ContAlloc:(\\S+?)\\s+ContRel:(\\S+?)\\s+HostLocal:(\\S+?)\\s+RackLocal:(\\S+?)\\s*$",
+   "loose_regex": "^\\s*After\\s+Scheduling:\\s+PendingReds:(.*?)\\s+ScheduledMaps:(.*?)\\s+ScheduledReds:(.*?)\\s+AssignedMaps:(.*?)\\s+AssignedReds:(.*?)\\s+CompletedMaps:(.*?)\\s+CompletedReds:(.*?)\\s+ContAlloc:(.*?)\\s+ContRel:(.*?)\\s+HostLocal:(.*?)\\s+RackLocal:(.*?)\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "1",
+      "1"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "9",
+      "8",
+      "7"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_5",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 5,
+     "column": "value_6",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 6,
+     "column": "value_7",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 7,
+     "column": "value_8",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "slot": 8,
+     "column": "value_9",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 9,
+     "column": "value_10",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 10,
+     "column": "value_11",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "2",
+      "3"
+     ]
+    }
+   ],
+   "lines": 12
+  },
+  {
+   "id": "T12",
+   "template": "<*> Task Transitioned from NEW to SCHEDULED",
+   "regex": "^\\s*(\\S+?)\\s+Task\\s+Transitioned\\s+from\\s+NEW\\s+to\\s+SCHEDULED\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+Task\\s+Transitioned\\s+from\\s+NEW\\s+to\\s+SCHEDULED\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "task_1445144423722_0020_m_000000",
+      "task_1445144423722_0020_m_000001",
+      "task_1445144423722_0020_m_000002"
+     ]
+    }
+   ],
+   "lines": 11
+  },
+  {
+   "id": "T13",
+   "template": "Got allocated containers <*>",
+   "regex": "^\\s*Got\\s+allocated\\s+containers\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Got\\s+allocated\\s+containers\\s+(.*?)\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "1",
+      "1"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T14",
+   "template": "Assigned container <*> to <*>",
+   "regex": "^\\s*Assigned\\s+container\\s+(\\S+?)\\s+to\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Assigned\\s+container\\s+(.*?)\\s+to\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "container_1445144423722_0020_01_000002",
+      "container_1445144423722_0020_01_000003",
+      "container_1445144423722_0020_01_000004"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0",
+      "attempt_1445144423722_0020_m_000002_0"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T15",
+   "template": "<*> TaskAttempt Transitioned from UNASSIGNED to ASSIGNED",
+   "regex": "^\\s*(\\S+?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+UNASSIGNED\\s+to\\s+ASSIGNED\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+UNASSIGNED\\s+to\\s+ASSIGNED\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0",
+      "attempt_1445144423722_0020_m_000002_0"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T16",
+   "template": "Processing the event EventType: CONTAINER_REMOTE_LAUNCH for container <*> taskAttempt <*>",
+   "regex": "^\\s*Processing\\s+the\\s+event\\s+EventType:\\s+CONTAINER_REMOTE_LAUNCH\\s+for\\s+container\\s+(\\S+?)\\s+taskAttempt\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Processing\\s+the\\s+event\\s+EventType:\\s+CONTAINER_REMOTE_LAUNCH\\s+for\\s+container\\s+(.*?)\\s+taskAttempt\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "container_1445144423722_0020_01_000002",
+      "container_1445144423722_0020_01_000003",
+      "container_1445144423722_0020_01_000004"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0",
+      "attempt_1445144423722_0020_m_000002_0"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T17",
+   "template": "Launching <*>",
+   "regex": "^\\s*Launching\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Launching\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0",
+      "attempt_1445144423722_0020_m_000002_0"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T18",
+   "template": "Shuffle port returned by ContainerManager for <*> : <*>",
+   "regex": "^\\s*Shuffle\\s+port\\s+returned\\s+by\\s+ContainerManager\\s+for\\s+(\\S+?)\\s+:\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Shuffle\\s+port\\s+returned\\s+by\\s+ContainerManager\\s+for\\s+(.*?)\\s+:\\s+(.*?)\\s*$",
+   "event_kind": "network or connection error",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0",
+      "attempt_1445144423722_0020_m_000002_0"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "port",
+     "type": "INTEGER",
+     "label": "port number",
+     "score": 0.507,
+     "status": "typed",
+     "examples": [
+      "13562",
+      "13562",
+      "13562"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T19",
+   "template": "<*> TaskAttempt Transitioned from ASSIGNED to RUNNING",
+   "regex": "^\\s*(\\S+?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+ASSIGNED\\s+to\\s+RUNNING\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+ASSIGNED\\s+to\\s+RUNNING\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0",
+      "attempt_1445144423722_0020_m_000002_0"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T20",
+   "template": "ATTEMPT_START <*>",
+   "regex": "^\\s*ATTEMPT_START\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*ATTEMPT_START\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "task_1445144423722_0020_m_000000",
+      "task_1445144423722_0020_m_000001",
+      "task_1445144423722_0020_m_000002"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T21",
+   "template": "<*> Task Transitioned from SCHEDULED to RUNNING",
+   "regex": "^\\s*(\\S+?)\\s+Task\\s+Transitioned\\s+from\\s+SCHEDULED\\s+to\\s+RUNNING\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+Task\\s+Transitioned\\s+from\\s+SCHEDULED\\s+to\\s+RUNNING\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "task_1445144423722_0020_m_000000",
+      "task_1445144423722_0020_m_000001",
+      "task_1445144423722_0020_m_000002"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T22",
+   "template": "Auth successful for <*> (auth:SIMPLE)",
+   "regex": "^\\s*Auth\\s+successful\\s+for\\s+(\\S+?)\\s+\\(auth:SIMPLE\\)\\s*$",
+   "loose_regex": "^\\s*Auth\\s+successful\\s+for\\s+(.*?)\\s+\\(auth:SIMPLE\\)\\s*$",
+   "event_kind": "authentication success",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "job_1445144423722_0020",
+      "job_1445144423722_0020",
+      "job_1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T23",
+   "template": "JVM with ID : jvm_<*> asked for a task",
+   "regex": "^\\s*JVM\\s+with\\s+ID\\s+:\\s+jvm_(\\S+?)\\s+asked\\s+for\\s+a\\s+task\\s*$",
+   "loose_regex": "^\\s*JVM\\s+with\\s+ID\\s+:\\s+jvm_(.*?)\\s+asked\\s+for\\s+a\\s+task\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020_m_000002",
+      "1445144423722_0020_m_000003",
+      "1445144423722_0020_m_000004"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T24",
+   "template": "JVM with ID: jvm_<*> given task: attempt_<*>",
+   "regex": "^\\s*JVM\\s+with\\s+ID:\\s+jvm_(\\S+?)\\s+given\\s+task:\\s+attempt_(\\S+?)\\s*$",
+   "loose_regex": "^\\s*JVM\\s+with\\s+ID:\\s+jvm_(.*?)\\s+given\\s+task:\\s+attempt_(.*?)\\s*$",
+   "event_kind": "authentication failure",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020_m_000002",
+      "1445144423722_0020_m_000003",
+      "1445144423722_0020_m_000004"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020_m_000000_0",
+      "1445144423722_0020_m_000001_0",
+      "1445144423722_0020_m_000002_0"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T25",
+   "template": "Opening proxy : <*>:<*>",
+   "regex": "^\\s*Opening\\s+proxy\\s+:\\s+(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Opening\\s+proxy\\s+:\\s+(.*?):(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "04DN8IQ.fareast.corp.microsoft.com",
+      "MININT-FNANLI5.fareast.corp.microsoft.com",
+      "MININT-FNANLI5.fareast.corp.microsoft.com"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "54883",
+      "52368",
+      "52368"
+     ]
+    }
+   ],
+   "lines": 13
+  },
+  {
+   "id": "T26",
+   "template": "TaskAttempt: [<*>] using containerId: [<*> on NM: [<*>:<*>]",
+   "regex": "^\\s*TaskAttempt:\\s+\\[(\\S+?)\\]\\s+using\\s+containerId:\\s+\\[(\\S+?)\\s+on\\s+NM:\\s+\\[(\\S+?):(\\S+?)\\]\\s*$",
+   "loose_regex": "^\\s*TaskAttempt:\\s+\\[(.*?)\\]\\s+using\\s+containerId:\\s+\\[(.*?)\\s+on\\s+NM:\\s+\\[(.*?):(.*?)\\]\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000000_0",
+      "attempt_1445144423722_0020_m_000001_0",
+      "attempt_1445144423722_0020_m_000002_0"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "container_1445144423722_0020_01_000002",
+      "container_1445144423722_0020_01_000003",
+      "container_1445144423722_0020_01_000004"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_3",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "04DN8IQ.fareast.corp.microsoft.com",
+      "MININT-FNANLI5.fareast.corp.microsoft.com",
+      "MININT-FNANLI5.fareast.corp.microsoft.com"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "54883",
+      "52368",
+      "52368"
+     ]
+    }
+   ],
+   "lines": 10
+  },
+  {
+   "id": "T27",
+   "template": "Before Scheduling: PendingReds:<*> ScheduledMaps:<*> ScheduledReds:<*> AssignedMaps:<*> AssignedReds:<*> CompletedMaps:<*> CompletedReds:<*> ContAlloc:<*> ContRel:<*> HostLocal:<*> RackLocal:<*>",
+   "regex": "^\\s*Before\\s+Scheduling:\\s+PendingReds:(\\S+?)\\s+ScheduledMaps:(\\S+?)\\s+ScheduledReds:(\\S+?)\\s+AssignedMaps:(\\S+?)\\s+AssignedReds:(\\S+?)\\s+CompletedMaps:(\\S+?)\\s+CompletedReds:(\\S+?)\\s+ContAlloc:(\\S+?)\\s+ContRel:(\\S+?)\\s+HostLocal:(\\S+?)\\s+RackLocal:(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Before\\s+Scheduling:\\s+PendingReds:(.*?)\\s+ScheduledMaps:(.*?)\\s+ScheduledReds:(.*?)\\s+AssignedMaps:(.*?)\\s+AssignedReds:(.*?)\\s+CompletedMaps:(.*?)\\s+CompletedReds:(.*?)\\s+ContAlloc:(.*?)\\s+ContRel:(.*?)\\s+HostLocal:(.*?)\\s+RackLocal:(.*?)\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "10",
+      "0",
+      "1"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "1"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "10",
+      "10"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_5",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 5,
+     "column": "value_6",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "1",
+      "1"
+     ]
+    },
+    {
+     "slot": 6,
+     "column": "value_7",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 7,
+     "column": "value_8",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "11",
+      "11"
+     ]
+    },
+    {
+     "slot": 8,
+     "column": "value_9",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "1",
+      "1"
+     ]
+    },
+    {
+     "slot": 9,
+     "column": "value_10",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "7",
+      "7"
+     ]
+    },
+    {
+     "slot": 10,
+     "column": "value_11",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0",
+      "3",
+      "3"
+     ]
+    }
+   ],
+   "lines": 5
+  },
+  {
+   "id": "T28",
+   "template": "Diagnostics report from attempt_<*>: Error: java.net.NoRouteToHostException: No Route to Host from <*>/<*> to <*>:<*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: http://wiki.apache.org/hadoop/NoRouteToHost",
+   "regex": "^\\s*Diagnostics\\s+report\\s+from\\s+attempt_(\\S+?):\\s+Error:\\s+java\\.net\\.NoRouteToHostException:\\s+No\\s+Route\\s+to\\s+Host\\s+from\\s+(\\S+?)/(\\S+?)\\s+to\\s+(\\S+?):(\\S+?)\\s+failed\\s+on\\s+socket\\s+timeout\\s+exception:\\s+java\\.net\\.NoRouteToHostException:\\s+No\\s+route\\s+to\\s+host:\\s+no\\s+further\\s+information;\\s+For\\s+more\\s+details\\s+see:\\s+http://wiki\\.apache\\.org/hadoop/NoRouteToHost\\s*$",
+   "loose_regex": "^\\s*Diagnostics\\s+report\\s+from\\s+attempt_(.*?):\\s+Error:\\s+java\\.net\\.NoRouteToHostException:\\s+No\\s+Route\\s+to\\s+Host\\s+from\\s+(.*?)/(.*?)\\s+to\\s+(.*?):(.*?)\\s+failed\\s+on\\s+socket\\s+timeout\\s+exception:\\s+java\\.net\\.NoRouteToHostException:\\s+No\\s+route\\s+to\\s+host:\\s+no\\s+further\\s+information;\\s+For\\s+more\\s+details\\s+see:\\s+http://wiki\\.apache\\.org/hadoop/NoRouteToHost\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020_m_000002_0",
+      "1445144423722_0020_m_000002_0",
+      "1445144423722_0020_m_000001_0"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "MININT-FNANLI5",
+      "MININT-FNANLI5",
+      "MININT-FNANLI5"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "127.0.0.1",
+      "127.0.0.1",
+      "127.0.0.1"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_3",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "msra-sa-41",
+      "msra-sa-41",
+      "msra-sa-41"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "9000",
+      "9000",
+      "9000"
+     ]
+    }
+   ],
+   "lines": 4
+  },
+  {
+   "id": "T29",
+   "template": "Default file system [hdfs://<*>:<*>]",
+   "regex": "^\\s*Default\\s+file\\s+system\\s+\\[hdfs://(\\S+?):(\\S+?)\\]\\s*$",
+   "loose_regex": "^\\s*Default\\s+file\\s+system\\s+\\[hdfs://(.*?):(.*?)\\]\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "msra-sa-41",
+      "msra-sa-41",
+      "msra-sa-41"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "9000",
+      "9000",
+      "9000"
+     ]
+    }
+   ],
+   "lines": 3
+  },
+  {
+   "id": "T30",
+   "template": "Processing the event EventType: CONTAINER_REMOTE_CLEANUP for container <*> taskAttempt <*>",
+   "regex": "^\\s*Processing\\s+the\\s+event\\s+EventType:\\s+CONTAINER_REMOTE_CLEANUP\\s+for\\s+container\\s+(\\S+?)\\s+taskAttempt\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Processing\\s+the\\s+event\\s+EventType:\\s+CONTAINER_REMOTE_CLEANUP\\s+for\\s+container\\s+(.*?)\\s+taskAttempt\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "container_1445144423722_0020_01_000005",
+      "container_1445144423722_0020_01_000004",
+      "container_1445144423722_0020_01_000003"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000003_0",
+      "attempt_1445144423722_0020_m_000002_0",
+      "attempt_1445144423722_0020_m_000001_0"
+     ]
+    }
+   ],
+   "lines": 3
+  },
+  {
+   "id": "T31",
+   "template": "KILLING <*>",
+   "regex": "^\\s*KILLING\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*KILLING\\s+(.*?)\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000003_0",
+      "attempt_1445144423722_0020_m_000002_0",
+      "attempt_1445144423722_0020_m_000001_0"
+     ]
+    }
+   ],
+   "lines": 3
+  },
+  {
+   "id": "T32",
+   "template": "Using callQueue class <*>",
+   "regex": "^\\s*Using\\s+callQueue\\s+class\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Using\\s+callQueue\\s+class\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "java.util.concurrent.LinkedBlockingQueue",
+      "java.util.concurrent.LinkedBlockingQueue"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T33",
+   "template": "Starting Socket Reader #<*> for port <*>",
+   "regex": "^\\s*Starting\\s+Socket\\s+Reader\\s+\\#(\\S+?)\\s+for\\s+port\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Starting\\s+Socket\\s+Reader\\s+\\#(.*?)\\s+for\\s+port\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "1"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "port",
+     "type": "INTEGER",
+     "label": "port number",
+     "score": 0.561,
+     "status": "typed",
+     "examples": [
+      "62260",
+      "62270"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T34",
+   "template": "IPC Server Responder: starting",
+   "regex": "^\\s*IPC\\s+Server\\s+Responder:\\s+starting\\s*$",
+   "loose_regex": "^\\s*IPC\\s+Server\\s+Responder:\\s+starting\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [],
+   "lines": 2
+  },
+  {
+   "id": "T35",
+   "template": "IPC Server listener on <*>: starting",
+   "regex": "^\\s*IPC\\s+Server\\s+listener\\s+on\\s+(\\S+?):\\s+starting\\s*$",
+   "loose_regex": "^\\s*IPC\\s+Server\\s+listener\\s+on\\s+(.*?):\\s+starting\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 0.588,
+     "status": "typed",
+     "examples": [
+      "62260",
+      "62270"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T36",
+   "template": "adding path spec: /mapreduce/*",
+   "regex": "^\\s*adding\\s+path\\s+spec:\\s+/mapreduce/\\*\\s*$",
+   "loose_regex": "^\\s*adding\\s+path\\s+spec:\\s+/mapreduce/\\*\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T37",
+   "template": "Received completed container <*>",
+   "regex": "^\\s*Received\\s+completed\\s+container\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Received\\s+completed\\s+container\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "container_1445144423722_0020_01_000012",
+      "container_1445144423722_0020_01_000005"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T38",
+   "template": "Task: attempt_<*> - exited : java.net.NoRouteToHostException: No Route to Host from <*>/<*> to <*>:<*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see: http://wiki.apache.org/hadoop/NoRouteToHost",
+   "regex": "^\\s*Task:\\s+attempt_(\\S+?)\\s+\\-\\s+exited\\s+:\\s+java\\.net\\.NoRouteToHostException:\\s+No\\s+Route\\s+to\\s+Host\\s+from\\s+(\\S+?)/(\\S+?)\\s+to\\s+(\\S+?):(\\S+?)\\s+failed\\s+on\\s+socket\\s+timeout\\s+exception:\\s+java\\.net\\.NoRouteToHostException:\\s+No\\s+route\\s+to\\s+host:\\s+no\\s+further\\s+information;\\s+For\\s+more\\s+details\\s+see:\\s+http://wiki\\.apache\\.org/hadoop/NoRouteToHost\\s*$",
+   "loose_regex": "^\\s*Task:\\s+attempt_(.*?)\\s+\\-\\s+exited\\s+:\\s+java\\.net\\.NoRouteToHostException:\\s+No\\s+Route\\s+to\\s+Host\\s+from\\s+(.*?)/(.*?)\\s+to\\s+(.*?):(.*?)\\s+failed\\s+on\\s+socket\\s+timeout\\s+exception:\\s+java\\.net\\.NoRouteToHostException:\\s+No\\s+route\\s+to\\s+host:\\s+no\\s+further\\s+information;\\s+For\\s+more\\s+details\\s+see:\\s+http://wiki\\.apache\\.org/hadoop/NoRouteToHost\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020_m_000002_0",
+      "1445144423722_0020_m_000001_0"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "MININT-FNANLI5",
+      "MININT-FNANLI5"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "127.0.0.1",
+      "127.0.0.1"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_3",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "msra-sa-41",
+      "msra-sa-41"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "9000",
+      "9000"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T39",
+   "template": "attempt_<*> TaskAttempt Transitioned from RUNNING to FAIL_CONTAINER_CLEANUP",
+   "regex": "^\\s*attempt_(\\S+?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+RUNNING\\s+to\\s+FAIL_CONTAINER_CLEANUP\\s*$",
+   "loose_regex": "^\\s*attempt_(.*?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+RUNNING\\s+to\\s+FAIL_CONTAINER_CLEANUP\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020_m_000002_0",
+      "1445144423722_0020_m_000001_0"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T40",
+   "template": "attempt_<*> TaskAttempt Transitioned from FAIL_CONTAINER_CLEANUP to FAIL_TASK_CLEANUP",
+   "regex": "^\\s*attempt_(\\S+?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+FAIL_CONTAINER_CLEANUP\\s+to\\s+FAIL_TASK_CLEANUP\\s*$",
+   "loose_regex": "^\\s*attempt_(.*?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+FAIL_CONTAINER_CLEANUP\\s+to\\s+FAIL_TASK_CLEANUP\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020_m_000002_0",
+      "1445144423722_0020_m_000001_0"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T41",
+   "template": "Processing the event EventType: TASK_ABORT",
+   "regex": "^\\s*Processing\\s+the\\s+event\\s+EventType:\\s+TASK_ABORT\\s*$",
+   "loose_regex": "^\\s*Processing\\s+the\\s+event\\s+EventType:\\s+TASK_ABORT\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [],
+   "lines": 2
+  },
+  {
+   "id": "T42",
+   "template": "Task cleanup failed for attempt <*>",
+   "regex": "^\\s*Task\\s+cleanup\\s+failed\\s+for\\s+attempt\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Task\\s+cleanup\\s+failed\\s+for\\s+attempt\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000002_0",
+      "attempt_1445144423722_0020_m_000001_0"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T43",
+   "template": "attempt_<*> TaskAttempt Transitioned from FAIL_TASK_CLEANUP to FAILED",
+   "regex": "^\\s*attempt_(\\S+?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+FAIL_TASK_CLEANUP\\s+to\\s+FAILED\\s*$",
+   "loose_regex": "^\\s*attempt_(.*?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+FAIL_TASK_CLEANUP\\s+to\\s+FAILED\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020_m_000002_0",
+      "1445144423722_0020_m_000001_0"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T44",
+   "template": "<*> failures on node <*>",
+   "regex": "^\\s*(\\S+?)\\s+failures\\s+on\\s+node\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+failures\\s+on\\s+node\\s+(.*?)\\s*$",
+   "event_kind": "authentication failure",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "2"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "MININT-FNANLI5.fareast.corp.microsoft.com",
+      "MININT-FNANLI5.fareast.corp.microsoft.com"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T45",
+   "template": "Added <*> to list of failed maps",
+   "regex": "^\\s*Added\\s+(\\S+?)\\s+to\\s+list\\s+of\\s+failed\\s+maps\\s*$",
+   "loose_regex": "^\\s*Added\\s+(.*?)\\s+to\\s+list\\s+of\\s+failed\\s+maps\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000002_1",
+      "attempt_1445144423722_0020_m_000001_1"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T46",
+   "template": "Created MRAppMaster for application <*>",
+   "regex": "^\\s*Created\\s+MRAppMaster\\s+for\\s+application\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Created\\s+MRAppMaster\\s+for\\s+application\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "appattempt_1445144423722_0020_000001"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T47",
+   "template": "Executing with tokens:",
+   "regex": "^\\s*Executing\\s+with\\s+tokens:\\s*$",
+   "loose_regex": "^\\s*Executing\\s+with\\s+tokens:\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T48",
+   "template": "Kind: YARN_AM_RM_TOKEN, Service: , Ident: (appAttemptId { application_id { id: <*> cluster_timestamp: <*> } attemptId: <*> } keyId: <*>)",
+   "regex": "^\\s*Kind:\\s+YARN_AM_RM_TOKEN,\\s+Service:\\s+,\\s+Ident:\\s+\\(appAttemptId\\s+\\{\\s+application_id\\s+\\{\\s+id:\\s+(\\S+?)\\s+cluster_timestamp:\\s+(\\S+?)\\s+\\}\\s+attemptId:\\s+(\\S+?)\\s+\\}\\s+keyId:\\s+(\\S+?)\\)\\s*$",
+   "loose_regex": "^\\s*Kind:\\s+YARN_AM_RM_TOKEN,\\s+Service:\\s+,\\s+Ident:\\s+\\(appAttemptId\\s+\\{\\s+application_id\\s+\\{\\s+id:\\s+(.*?)\\s+cluster_timestamp:\\s+(.*?)\\s+\\}\\s+attemptId:\\s+(.*?)\\s+\\}\\s+keyId:\\s+(.*?)\\)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "20"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "ts",
+     "type": "VARCHAR",
+     "label": "timestamp",
+     "score": 0.69,
+     "status": "typed",
+     "examples": [
+      "1445144423722"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "-127633188"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T49",
+   "template": "Using mapred newApiCommitter.",
+   "regex": "^\\s*Using\\s+mapred\\s+newApiCommitter\\.\\s*$",
+   "loose_regex": "^\\s*Using\\s+mapred\\s+newApiCommitter\\.\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T50",
+   "template": "OutputCommitter set in config null",
+   "regex": "^\\s*OutputCommitter\\s+set\\s+in\\s+config\\s+null\\s*$",
+   "loose_regex": "^\\s*OutputCommitter\\s+set\\s+in\\s+config\\s+null\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T51",
+   "template": "OutputCommitter is org.apache.hadoop.mapreduce.lib.output.FileOutputCommitter",
+   "regex": "^\\s*OutputCommitter\\s+is\\s+org\\.apache\\.hadoop\\.mapreduce\\.lib\\.output\\.FileOutputCommitter\\s*$",
+   "loose_regex": "^\\s*OutputCommitter\\s+is\\s+org\\.apache\\.hadoop\\.mapreduce\\.lib\\.output\\.FileOutputCommitter\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T52",
+   "template": "Registering class <*> for class <*>",
+   "regex": "^\\s*Registering\\s+class\\s+(\\S+?)\\s+for\\s+class\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Registering\\s+class\\s+(.*?)\\s+for\\s+class\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "version",
+     "type": "VARCHAR",
+     "label": "version",
+     "score": 0.82,
+     "status": "typed",
+     "examples": [
+      "org.apache.hadoop.mapreduce.jobhistory.EventType",
+      "org.apache.hadoop.mapreduce.v2.app.job.event.JobEventType",
+      "org.apache.hadoop.mapreduce.v2.app.job.event.TaskEventType"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "version_2",
+     "type": "VARCHAR",
+     "label": "version",
+     "score": 0.676,
+     "status": "typed",
+     "examples": [
+      "org.apache.hadoop.mapreduce.jobhistory.JobHistoryEventHandler",
+      "org.apache.hadoop.mapreduce.v2.app.MRAppMaster$JobEventDispatcher",
+      "org.apache.hadoop.mapreduce.v2.app.MRAppMaster$TaskEventDispatcher"
+     ]
+    }
+   ],
+   "lines": 9
+  },
+  {
+   "id": "T55",
+   "template": "Emitting job history data to the timeline server is not enabled",
+   "regex": "^\\s*Emitting\\s+job\\s+history\\s+data\\s+to\\s+the\\s+timeline\\s+server\\s+is\\s+not\\s+enabled\\s*$",
+   "loose_regex": "^\\s*Emitting\\s+job\\s+history\\s+data\\s+to\\s+the\\s+timeline\\s+server\\s+is\\s+not\\s+enabled\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T56",
+   "template": "loaded properties from <*>",
+   "regex": "^\\s*loaded\\s+properties\\s+from\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*loaded\\s+properties\\s+from\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "hadoop-metrics2.properties"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T57",
+   "template": "Scheduled snapshot period at <*> second(s).",
+   "regex": "^\\s*Scheduled\\s+snapshot\\s+period\\s+at\\s+(\\S+?)\\s+second\\(s\\)\\.\\s*$",
+   "loose_regex": "^\\s*Scheduled\\s+snapshot\\s+period\\s+at\\s+(.*?)\\s+second\\(s\\)\\.\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "10"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T58",
+   "template": "MRAppMaster metrics system started",
+   "regex": "^\\s*MRAppMaster\\s+metrics\\s+system\\s+started\\s*$",
+   "loose_regex": "^\\s*MRAppMaster\\s+metrics\\s+system\\s+started\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T59",
+   "template": "Adding job token for <*> to jobTokenSecretManager",
+   "regex": "^\\s*Adding\\s+job\\s+token\\s+for\\s+(\\S+?)\\s+to\\s+jobTokenSecretManager\\s*$",
+   "loose_regex": "^\\s*Adding\\s+job\\s+token\\s+for\\s+(.*?)\\s+to\\s+jobTokenSecretManager\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "job_1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T60",
+   "template": "Not uberizing job_<*> because: not enabled; too many maps; too much input;",
+   "regex": "^\\s*Not\\s+uberizing\\s+job_(\\S+?)\\s+because:\\s+not\\s+enabled;\\s+too\\s+many\\s+maps;\\s+too\\s+much\\s+input;\\s*$",
+   "loose_regex": "^\\s*Not\\s+uberizing\\s+job_(.*?)\\s+because:\\s+not\\s+enabled;\\s+too\\s+many\\s+maps;\\s+too\\s+much\\s+input;\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T61",
+   "template": "Input size for job <*> = <*>. Number of splits = <*>",
+   "regex": "^\\s*Input\\s+size\\s+for\\s+job\\s+(\\S+?)\\s+=\\s+(\\S+?)\\.\\s+Number\\s+of\\s+splits\\s+=\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Input\\s+size\\s+for\\s+job\\s+(.*?)\\s+=\\s+(.*?)\\.\\s+Number\\s+of\\s+splits\\s+=\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "job_id",
+     "type": "VARCHAR",
+     "label": "job or task id",
+     "score": 0.531,
+     "status": "typed",
+     "examples": [
+      "job_1445144423722_0020"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "bytes",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.554,
+     "status": "typed",
+     "examples": [
+      "1256521728"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "count",
+     "type": "BIGINT",
+     "label": "count",
+     "score": 0.505,
+     "status": "typed",
+     "examples": [
+      "10"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T62",
+   "template": "Number of reduces for job <*> = <*>",
+   "regex": "^\\s*Number\\s+of\\s+reduces\\s+for\\s+job\\s+(\\S+?)\\s+=\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Number\\s+of\\s+reduces\\s+for\\s+job\\s+(.*?)\\s+=\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "job_id",
+     "type": "VARCHAR",
+     "label": "job or task id",
+     "score": 0.522,
+     "status": "typed",
+     "examples": [
+      "job_1445144423722_0020"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T63",
+   "template": "<*>Job Transitioned from NEW to INITED",
+   "regex": "^\\s*(\\S+?)Job\\s+Transitioned\\s+from\\s+NEW\\s+to\\s+INITED\\s*$",
+   "loose_regex": "^\\s*(.*?)Job\\s+Transitioned\\s+from\\s+NEW\\s+to\\s+INITED\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "job_1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T64",
+   "template": "MRAppMaster launching normal, non-uberized, multi-container job job_<*>.",
+   "regex": "^\\s*MRAppMaster\\s+launching\\s+normal,\\s+non\\-uberized,\\s+multi\\-container\\s+job\\s+job_(\\S+?)\\.\\s*$",
+   "loose_regex": "^\\s*MRAppMaster\\s+launching\\s+normal,\\s+non\\-uberized,\\s+multi\\-container\\s+job\\s+job_(.*?)\\.\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "job_id",
+     "type": "VARCHAR",
+     "label": "job or task id",
+     "score": 0.527,
+     "status": "typed",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T65",
+   "template": "Adding protocol <*> to the server",
+   "regex": "^\\s*Adding\\s+protocol\\s+(\\S+?)\\s+to\\s+the\\s+server\\s*$",
+   "loose_regex": "^\\s*Adding\\s+protocol\\s+(.*?)\\s+to\\s+the\\s+server\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "version",
+     "type": "VARCHAR",
+     "label": "version",
+     "score": 0.739,
+     "status": "typed",
+     "examples": [
+      "org.apache.hadoop.mapreduce.v2.api.MRClientProtocolPB"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T66",
+   "template": "Instantiated MRClientService at <*>:<*>",
+   "regex": "^\\s*Instantiated\\s+MRClientService\\s+at\\s+(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Instantiated\\s+MRClientService\\s+at\\s+(.*?):(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "MININT-FNANLI5.fareast.corp.microsoft.com/10.86.169.121"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "62260"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T67",
+   "template": "Logging to org.slf4j.impl.Log4jLoggerAdapter(org.mortbay.log) via org.mortbay.log.Slf4jLog",
+   "regex": "^\\s*Logging\\s+to\\s+org\\.slf4j\\.impl\\.Log4jLoggerAdapter\\(org\\.mortbay\\.log\\)\\s+via\\s+org\\.mortbay\\.log\\.Slf4jLog\\s*$",
+   "loose_regex": "^\\s*Logging\\s+to\\s+org\\.slf4j\\.impl\\.Log4jLoggerAdapter\\(org\\.mortbay\\.log\\)\\s+via\\s+org\\.mortbay\\.log\\.Slf4jLog\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T68",
+   "template": "Http request log for http.requests.<*> is not defined",
+   "regex": "^\\s*Http\\s+request\\s+log\\s+for\\s+http\\.requests\\.(\\S+?)\\s+is\\s+not\\s+defined\\s*$",
+   "loose_regex": "^\\s*Http\\s+request\\s+log\\s+for\\s+http\\.requests\\.(.*?)\\s+is\\s+not\\s+defined\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "mapreduce"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T69",
+   "template": "Added global filter '<*>' (class=<*>)",
+   "regex": "^\\s*Added\\s+global\\s+filter\\s+'(\\S+?)'\\s+\\(class=(\\S+?)\\)\\s*$",
+   "loose_regex": "^\\s*Added\\s+global\\s+filter\\s+'(.*?)'\\s+\\(class=(.*?)\\)\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "safety"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "org.apache.hadoop.http.HttpServer2$QuotingInputFilter"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T70",
+   "template": "Added filter AM_PROXY_FILTER (class=org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter) to context mapreduce",
+   "regex": "^\\s*Added\\s+filter\\s+AM_PROXY_FILTER\\s+\\(class=org\\.apache\\.hadoop\\.yarn\\.server\\.webproxy\\.amfilter\\.AmIpFilter\\)\\s+to\\s+context\\s+mapreduce\\s*$",
+   "loose_regex": "^\\s*Added\\s+filter\\s+AM_PROXY_FILTER\\s+\\(class=org\\.apache\\.hadoop\\.yarn\\.server\\.webproxy\\.amfilter\\.AmIpFilter\\)\\s+to\\s+context\\s+mapreduce\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T71",
+   "template": "Added filter AM_PROXY_FILTER (class=org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter) to context static",
+   "regex": "^\\s*Added\\s+filter\\s+AM_PROXY_FILTER\\s+\\(class=org\\.apache\\.hadoop\\.yarn\\.server\\.webproxy\\.amfilter\\.AmIpFilter\\)\\s+to\\s+context\\s+static\\s*$",
+   "loose_regex": "^\\s*Added\\s+filter\\s+AM_PROXY_FILTER\\s+\\(class=org\\.apache\\.hadoop\\.yarn\\.server\\.webproxy\\.amfilter\\.AmIpFilter\\)\\s+to\\s+context\\s+static\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T72",
+   "template": "Jetty bound to port <*>",
+   "regex": "^\\s*Jetty\\s+bound\\s+to\\s+port\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Jetty\\s+bound\\s+to\\s+port\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "port",
+     "type": "INTEGER",
+     "label": "port number",
+     "score": 0.692,
+     "status": "typed",
+     "examples": [
+      "62267"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T73",
+   "template": "jetty-<*>",
+   "regex": "^\\s*jetty\\-(\\S+?)\\s*$",
+   "loose_regex": "^\\s*jetty\\-(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "6.1.26"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T74",
+   "template": "Extract jar:file:<*>!/webapps/mapreduce to <*>",
+   "regex": "^\\s*Extract\\s+jar:file:(\\S+?)!/webapps/mapreduce\\s+to\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Extract\\s+jar:file:(.*?)!/webapps/mapreduce\\s+to\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "path",
+     "type": "VARCHAR",
+     "label": "file path",
+     "score": 0.575,
+     "status": "typed",
+     "examples": [
+      "/D:/hadoop-2.6.0-localbox/share/hadoop/yarn/hadoop-yarn-common-2.6.0-SNAPSHOT.jar"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "user",
+     "type": "VARCHAR",
+     "label": "user name",
+     "score": 0.778,
+     "status": "typed",
+     "examples": [
+      "C:\\Users\\msrabi\\AppData\\Local\\Temp\\Jetty_0_0_0_0_62267_mapreduce____.8n7xum\\webapp"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T75",
+   "template": "Started HttpServer2$SelectChannelConnectorWithSafeStartup@0.0.0.0:<*>",
+   "regex": "^\\s*Started\\s+HttpServer2\\$SelectChannelConnectorWithSafeStartup@0\\.0\\.0\\.0:(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Started\\s+HttpServer2\\$SelectChannelConnectorWithSafeStartup@0\\.0\\.0\\.0:(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "62267"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T76",
+   "template": "Web app /mapreduce started at <*>",
+   "regex": "^\\s*Web\\s+app\\s+/mapreduce\\s+started\\s+at\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Web\\s+app\\s+/mapreduce\\s+started\\s+at\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "62267"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T77",
+   "template": "Registered webapp guice modules",
+   "regex": "^\\s*Registered\\s+webapp\\s+guice\\s+modules\\s*$",
+   "loose_regex": "^\\s*Registered\\s+webapp\\s+guice\\s+modules\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T78",
+   "template": "JOB_CREATE job_<*>",
+   "regex": "^\\s*JOB_CREATE\\s+job_(\\S+?)\\s*$",
+   "loose_regex": "^\\s*JOB_CREATE\\s+job_(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T79",
+   "template": "nodeBlacklistingEnabled:<*>",
+   "regex": "^\\s*nodeBlacklistingEnabled:(\\S+?)\\s*$",
+   "loose_regex": "^\\s*nodeBlacklistingEnabled:(.*?)\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "true"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T80",
+   "template": "maxTaskFailuresPerNode is <*>",
+   "regex": "^\\s*maxTaskFailuresPerNode\\s+is\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*maxTaskFailuresPerNode\\s+is\\s+(.*?)\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "3"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T81",
+   "template": "blacklistDisablePercent is <*>",
+   "regex": "^\\s*blacklistDisablePercent\\s+is\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*blacklistDisablePercent\\s+is\\s+(.*?)\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "33"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T82",
+   "template": "Connecting to ResourceManager at <*>:<*>",
+   "regex": "^\\s*Connecting\\s+to\\s+ResourceManager\\s+at\\s+(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Connecting\\s+to\\s+ResourceManager\\s+at\\s+(.*?):(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "msra-sa-41/10.190.173.170"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "8030"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T83",
+   "template": "maxContainerCapability: <memory:<*>, vCores:<*>>",
+   "regex": "^\\s*maxContainerCapability:\\s+<memory:(\\S+?),\\s+vCores:(\\S+?)>\\s*$",
+   "loose_regex": "^\\s*maxContainerCapability:\\s+<memory:(.*?),\\s+vCores:(.*?)>\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "8192"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "32"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T84",
+   "template": "queue: default",
+   "regex": "^\\s*queue:\\s+default\\s*$",
+   "loose_regex": "^\\s*queue:\\s+default\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T85",
+   "template": "Upper limit on the thread pool size is <*>",
+   "regex": "^\\s*Upper\\s+limit\\s+on\\s+the\\s+thread\\s+pool\\s+size\\s+is\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Upper\\s+limit\\s+on\\s+the\\s+thread\\s+pool\\s+size\\s+is\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "500"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T86",
+   "template": "yarn.client.max-cached-nodemanagers-proxies : <*>",
+   "regex": "^\\s*yarn\\.client\\.max\\-cached\\-nodemanagers\\-proxies\\s+:\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*yarn\\.client\\.max\\-cached\\-nodemanagers\\-proxies\\s+:\\s+(.*?)\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T87",
+   "template": "<*>Job Transitioned from INITED to SETUP",
+   "regex": "^\\s*(\\S+?)Job\\s+Transitioned\\s+from\\s+INITED\\s+to\\s+SETUP\\s*$",
+   "loose_regex": "^\\s*(.*?)Job\\s+Transitioned\\s+from\\s+INITED\\s+to\\s+SETUP\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "job_1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T88",
+   "template": "Processing the event EventType: JOB_SETUP",
+   "regex": "^\\s*Processing\\s+the\\s+event\\s+EventType:\\s+JOB_SETUP\\s*$",
+   "loose_regex": "^\\s*Processing\\s+the\\s+event\\s+EventType:\\s+JOB_SETUP\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T89",
+   "template": "job_<*>Job Transitioned from SETUP to RUNNING",
+   "regex": "^\\s*job_(\\S+?)Job\\s+Transitioned\\s+from\\s+SETUP\\s+to\\s+RUNNING\\s*$",
+   "loose_regex": "^\\s*job_(.*?)Job\\s+Transitioned\\s+from\\s+SETUP\\s+to\\s+RUNNING\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T90",
+   "template": "mapResourceRequest:<memory:<*>, vCores:<*>>",
+   "regex": "^\\s*mapResourceRequest:<memory:(\\S+?),\\s+vCores:(\\S+?)>\\s*$",
+   "loose_regex": "^\\s*mapResourceRequest:<memory:(.*?),\\s+vCores:(.*?)>\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "bytes",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.507,
+     "status": "typed",
+     "examples": [
+      "1024"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T91",
+   "template": "Event Writer setup for JobId: job_<*>, File: hdfs://msra-sa-41:9000/tmp/hadoop-yarn/staging/msrabi/.staging/job_<*>/job_<*>_1.jhist",
+   "regex": "^\\s*Event\\s+Writer\\s+setup\\s+for\\s+JobId:\\s+job_(\\S+?),\\s+File:\\s+hdfs://msra\\-sa\\-41:9000/tmp/hadoop\\-yarn/staging/msrabi/\\.staging/job_(\\S+?)/job_(\\S+?)_1\\.jhist\\s*$",
+   "loose_regex": "^\\s*Event\\s+Writer\\s+setup\\s+for\\s+JobId:\\s+job_(.*?),\\s+File:\\s+hdfs://msra\\-sa\\-41:9000/tmp/hadoop\\-yarn/staging/msrabi/\\.staging/job_(.*?)/job_(.*?)_1\\.jhist\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "job_id",
+     "type": "VARCHAR",
+     "label": "job or task id",
+     "score": 0.607,
+     "status": "typed",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "job_id_2",
+     "type": "VARCHAR",
+     "label": "job or task id",
+     "score": 0.557,
+     "status": "typed",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "job_id_3",
+     "type": "VARCHAR",
+     "label": "job or task id",
+     "score": 0.589,
+     "status": "typed",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T92",
+   "template": "reduceResourceRequest:<memory:<*>, vCores:<*>>",
+   "regex": "^\\s*reduceResourceRequest:<memory:(\\S+?),\\s+vCores:(\\S+?)>\\s*$",
+   "loose_regex": "^\\s*reduceResourceRequest:<memory:(.*?),\\s+vCores:(.*?)>\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1024"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T93",
+   "template": "The job-jar file on the remote FS is hdfs://<*>:<*>/<*>/<*>/<*>/<*>/job_<*>/job.jar",
+   "regex": "^\\s*The\\s+job\\-jar\\s+file\\s+on\\s+the\\s+remote\\s+FS\\s+is\\s+hdfs://(\\S+?):(\\S+?)/(\\S+?)/(\\S+?)/(\\S+?)/(\\S+?)/job_(\\S+?)/job\\.jar\\s*$",
+   "loose_regex": "^\\s*The\\s+job\\-jar\\s+file\\s+on\\s+the\\s+remote\\s+FS\\s+is\\s+hdfs://(.*?):(.*?)/(.*?)/(.*?)/(.*?)/(.*?)/job_(.*?)/job\\.jar\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "msra-sa-41"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "9000"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_3",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "tmp"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_4",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "hadoop-yarn"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_5",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "staging"
+     ]
+    },
+    {
+     "slot": 5,
+     "column": "value_6",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "msrabi/.staging"
+     ]
+    },
+    {
+     "slot": 6,
+     "column": "value_7",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T94",
+   "template": "The job-conf file on the remote FS is /tmp/hadoop-yarn/staging/<*>/.staging/job_<*>/job.xml",
+   "regex": "^\\s*The\\s+job\\-conf\\s+file\\s+on\\s+the\\s+remote\\s+FS\\s+is\\s+/tmp/hadoop\\-yarn/staging/(\\S+?)/\\.staging/job_(\\S+?)/job\\.xml\\s*$",
+   "loose_regex": "^\\s*The\\s+job\\-conf\\s+file\\s+on\\s+the\\s+remote\\s+FS\\s+is\\s+/tmp/hadoop\\-yarn/staging/(.*?)/\\.staging/job_(.*?)/job\\.xml\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "msrabi"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1445144423722_0020"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T95",
+   "template": "Adding #0 tokens and #1 secret keys for NM use for launching container",
+   "regex": "^\\s*Adding\\s+\\#0\\s+tokens\\s+and\\s+\\#1\\s+secret\\s+keys\\s+for\\s+NM\\s+use\\s+for\\s+launching\\s+container\\s*$",
+   "loose_regex": "^\\s*Adding\\s+\\#0\\s+tokens\\s+and\\s+\\#1\\s+secret\\s+keys\\s+for\\s+NM\\s+use\\s+for\\s+launching\\s+container\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T96",
+   "template": "Size of containertokens_dob is <*>",
+   "regex": "^\\s*Size\\s+of\\s+containertokens_dob\\s+is\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Size\\s+of\\s+containertokens_dob\\s+is\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T97",
+   "template": "Putting shuffle token in serviceData",
+   "regex": "^\\s*Putting\\s+shuffle\\s+token\\s+in\\s+serviceData\\s*$",
+   "loose_regex": "^\\s*Putting\\s+shuffle\\s+token\\s+in\\s+serviceData\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T98",
+   "template": "Cannot assign container Container: [ContainerId: <*>, NodeId: <*>:<*>, NodeHttpAddress: <*>:<*>, Resource: <memory:<*>, vCores:<*>>, Priority: <*>, Token: Token { kind: ContainerToken, service: <*>:<*> }, ] for a map as either container memory less than required <memory:<*>, vCores:<*>> or no pending map tasks - maps.isEmpty=<*>",
+   "regex": "^\\s*Cannot\\s+assign\\s+container\\s+Container:\\s+\\[ContainerId:\\s+(\\S+?),\\s+NodeId:\\s+(\\S+?):(\\S+?),\\s+NodeHttpAddress:\\s+(\\S+?):(\\S+?),\\s+Resource:\\s+<memory:(\\S+?),\\s+vCores:(\\S+?)>,\\s+Priority:\\s+(\\S+?),\\s+Token:\\s+Token\\s+\\{\\s+kind:\\s+ContainerToken,\\s+service:\\s+(\\S+?):(\\S+?)\\s+\\},\\s+\\]\\s+for\\s+a\\s+map\\s+as\\s+either\\s+container\\s+memory\\s+less\\s+than\\s+required\\s+<memory:(\\S+?),\\s+vCores:(\\S+?)>\\s+or\\s+no\\s+pending\\s+map\\s+tasks\\s+\\-\\s+maps\\.isEmpty=(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Cannot\\s+assign\\s+container\\s+Container:\\s+\\[ContainerId:\\s+(.*?),\\s+NodeId:\\s+(.*?):(.*?),\\s+NodeHttpAddress:\\s+(.*?):(.*?),\\s+Resource:\\s+<memory:(.*?),\\s+vCores:(.*?)>,\\s+Priority:\\s+(.*?),\\s+Token:\\s+Token\\s+\\{\\s+kind:\\s+ContainerToken,\\s+service:\\s+(.*?):(.*?)\\s+\\},\\s+\\]\\s+for\\s+a\\s+map\\s+as\\s+either\\s+container\\s+memory\\s+less\\s+than\\s+required\\s+<memory:(.*?),\\s+vCores:(.*?)>\\s+or\\s+no\\s+pending\\s+map\\s+tasks\\s+\\-\\s+maps\\.isEmpty=(.*?)\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "container_1445144423722_0020_01_000012"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "MSRA-SA-39.fareast.corp.microsoft.com"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "28345"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_4",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "MSRA-SA-39.fareast.corp.microsoft.com"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_5",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "8042"
+     ]
+    },
+    {
+     "slot": 5,
+     "column": "bytes",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.541,
+     "status": "typed",
+     "examples": [
+      "1024"
+     ]
+    },
+    {
+     "slot": 6,
+     "column": "value_6",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    },
+    {
+     "slot": 7,
+     "column": "value_7",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "20"
+     ]
+    },
+    {
+     "slot": 8,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "172.22.149.145"
+     ]
+    },
+    {
+     "slot": 9,
+     "column": "value_8",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "28345"
+     ]
+    },
+    {
+     "slot": 10,
+     "column": "bytes_2",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.528,
+     "status": "typed",
+     "examples": [
+      "1024"
+     ]
+    },
+    {
+     "slot": 11,
+     "column": "value_9",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    },
+    {
+     "slot": 12,
+     "column": "value_10",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "true"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T99",
+   "template": "Container complete event for unknown container id <*>",
+   "regex": "^\\s*Container\\s+complete\\s+event\\s+for\\s+unknown\\s+container\\s+id\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Container\\s+complete\\s+event\\s+for\\s+unknown\\s+container\\s+id\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "container_1445144423722_0020_01_000012"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T100",
+   "template": "Done acknowledgement from <*>",
+   "regex": "^\\s*Done\\s+acknowledgement\\s+from\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Done\\s+acknowledgement\\s+from\\s+(.*?)\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000003_0"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T101",
+   "template": "<*> TaskAttempt Transitioned from RUNNING to SUCCESS_CONTAINER_CLEANUP",
+   "regex": "^\\s*(\\S+?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+RUNNING\\s+to\\s+SUCCESS_CONTAINER_CLEANUP\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+RUNNING\\s+to\\s+SUCCESS_CONTAINER_CLEANUP\\s*$",
+   "event_kind": "authentication success",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000003_0"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T102",
+   "template": "<*> TaskAttempt Transitioned from SUCCESS_CONTAINER_CLEANUP to SUCCEEDED",
+   "regex": "^\\s*(\\S+?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+SUCCESS_CONTAINER_CLEANUP\\s+to\\s+SUCCEEDED\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+TaskAttempt\\s+Transitioned\\s+from\\s+SUCCESS_CONTAINER_CLEANUP\\s+to\\s+SUCCEEDED\\s*$",
+   "event_kind": "authentication success",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000003_0"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T103",
+   "template": "Task succeeded with attempt <*>",
+   "regex": "^\\s*Task\\s+succeeded\\s+with\\s+attempt\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Task\\s+succeeded\\s+with\\s+attempt\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000003_0"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T104",
+   "template": "<*> Task Transitioned from RUNNING to SUCCEEDED",
+   "regex": "^\\s*(\\S+?)\\s+Task\\s+Transitioned\\s+from\\s+RUNNING\\s+to\\s+SUCCEEDED\\s*$",
+   "loose_regex": "^\\s*(.*?)\\s+Task\\s+Transitioned\\s+from\\s+RUNNING\\s+to\\s+SUCCEEDED\\s*$",
+   "event_kind": "authentication success",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "task_1445144423722_0020_m_000003"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T105",
+   "template": "Num completed Tasks: <*>",
+   "regex": "^\\s*Num\\s+completed\\s+Tasks:\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Num\\s+completed\\s+Tasks:\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T106",
+   "template": "Reduce slow start threshold reached. Scheduling reduces.",
+   "regex": "^\\s*Reduce\\s+slow\\s+start\\s+threshold\\s+reached\\.\\s+Scheduling\\s+reduces\\.\\s*$",
+   "loose_regex": "^\\s*Reduce\\s+slow\\s+start\\s+threshold\\s+reached\\.\\s+Scheduling\\s+reduces\\.\\s*$",
+   "event_kind": "resource or capacity problem",
+   "is_failure": true,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T107",
+   "template": "All maps assigned. Ramping up all remaining reduces:<*>",
+   "regex": "^\\s*All\\s+maps\\s+assigned\\.\\s+Ramping\\s+up\\s+all\\s+remaining\\s+reduces:(\\S+?)\\s*$",
+   "loose_regex": "^\\s*All\\s+maps\\s+assigned\\.\\s+Ramping\\s+up\\s+all\\s+remaining\\s+reduces:(.*?)\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T108",
+   "template": "DefaultSpeculator.addSpeculativeAttempt -- we are speculating <*>",
+   "regex": "^\\s*DefaultSpeculator\\.addSpeculativeAttempt\\s+\\-\\-\\s+we\\s+are\\s+speculating\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*DefaultSpeculator\\.addSpeculativeAttempt\\s+\\-\\-\\s+we\\s+are\\s+speculating\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "task_1445144423722_0020_m_000000"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T109",
+   "template": "We launched <*> speculations. Sleeping <*> milliseconds.",
+   "regex": "^\\s*We\\s+launched\\s+(\\S+?)\\s+speculations\\.\\s+Sleeping\\s+(\\S+?)\\s+milliseconds\\.\\s*$",
+   "loose_regex": "^\\s*We\\s+launched\\s+(.*?)\\s+speculations\\.\\s+Sleeping\\s+(.*?)\\s+milliseconds\\.\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "15000"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T110",
+   "template": "Scheduling a redundant attempt for task <*>",
+   "regex": "^\\s*Scheduling\\s+a\\s+redundant\\s+attempt\\s+for\\s+task\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Scheduling\\s+a\\s+redundant\\s+attempt\\s+for\\s+task\\s+(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "task_1445144423722_0020_m_000000"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T111",
+   "template": "Diagnostics report from <*>: Container killed by the ApplicationMaster.",
+   "regex": "^\\s*Diagnostics\\s+report\\s+from\\s+(\\S+?):\\s+Container\\s+killed\\s+by\\s+the\\s+ApplicationMaster\\.\\s*$",
+   "loose_regex": "^\\s*Diagnostics\\s+report\\s+from\\s+(.*?):\\s+Container\\s+killed\\s+by\\s+the\\s+ApplicationMaster\\.\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "attempt_1445144423722_0020_m_000003_0"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T112",
+   "template": "Slow ReadProcessor read fields took <*>ms (threshold=<*>ms); ack: seqno: <*> status: SUCCESS status: ERROR downstreamAckTimeNanos: <*>, targets: [<*>:<*>, <*>:<*>]",
+   "regex": "^\\s*Slow\\s+ReadProcessor\\s+read\\s+fields\\s+took\\s+(\\S+?)ms\\s+\\(threshold=(\\S+?)ms\\);\\s+ack:\\s+seqno:\\s+(\\S+?)\\s+status:\\s+SUCCESS\\s+status:\\s+ERROR\\s+downstreamAckTimeNanos:\\s+(\\S+?),\\s+targets:\\s+\\[(\\S+?):(\\S+?),\\s+(\\S+?):(\\S+?)\\]\\s*$",
+   "loose_regex": "^\\s*Slow\\s+ReadProcessor\\s+read\\s+fields\\s+took\\s+(.*?)ms\\s+\\(threshold=(.*?)ms\\);\\s+ack:\\s+seqno:\\s+(.*?)\\s+status:\\s+SUCCESS\\s+status:\\s+ERROR\\s+downstreamAckTimeNanos:\\s+(.*?),\\s+targets:\\s+\\[(.*?):(.*?),\\s+(.*?):(.*?)\\]\\s*$",
+   "event_kind": "network or connection error",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "65020"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "30000"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "-2"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "0"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.86.169.121"
+     ]
+    },
+    {
+     "slot": 5,
+     "column": "value_5",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    },
+    {
+     "slot": 6,
+     "column": "ip_2",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.190.173.170"
+     ]
+    },
+    {
+     "slot": 7,
+     "column": "value_6",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T113",
+   "template": "DFSOutputStream ResponseProcessor exception for block BP-<*>:<*>",
+   "regex": "^\\s*DFSOutputStream\\s+ResponseProcessor\\s+exception\\s+for\\s+block\\s+BP\\-(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*DFSOutputStream\\s+ResponseProcessor\\s+exception\\s+for\\s+block\\s+BP\\-(.*?):(.*?)\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "1347369012-10.190.173.170-1444972147527"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "blk_1073743512_2731"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T114",
+   "template": "Error Recovery for block <*>:<*> in pipeline <*>:<*>, <*>:<*>: bad datanode <*>:<*>",
+   "regex": "^\\s*Error\\s+Recovery\\s+for\\s+block\\s+(\\S+?):(\\S+?)\\s+in\\s+pipeline\\s+(\\S+?):(\\S+?),\\s+(\\S+?):(\\S+?):\\s+bad\\s+datanode\\s+(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Error\\s+Recovery\\s+for\\s+block\\s+(.*?):(.*?)\\s+in\\s+pipeline\\s+(.*?):(.*?),\\s+(.*?):(.*?):\\s+bad\\s+datanode\\s+(.*?):(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "BP-1347369012-10.190.173.170-1444972147527"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.535,
+     "status": "typed",
+     "examples": [
+      "blk_1073743512_2731"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.86.169.121"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "ip_2",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.190.173.170"
+     ]
+    },
+    {
+     "slot": 5,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    },
+    {
+     "slot": 6,
+     "column": "ip_3",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.190.173.170"
+     ]
+    },
+    {
+     "slot": 7,
+     "column": "value_4",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T115",
+   "template": "DataStreamer Exception",
+   "regex": "^\\s*DataStreamer\\s+Exception\\s*$",
+   "loose_regex": "^\\s*DataStreamer\\s+Exception\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [],
+   "lines": 1
+  },
+  {
+   "id": "T116",
+   "template": "Error writing History Event: org.apache.hadoop.mapreduce.jobhistory.TaskAttemptUnsuccessfulCompletionEvent@<*>",
+   "regex": "^\\s*Error\\s+writing\\s+History\\s+Event:\\s+org\\.apache\\.hadoop\\.mapreduce\\.jobhistory\\.TaskAttemptUnsuccessfulCompletionEvent@(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Error\\s+writing\\s+History\\s+Event:\\s+org\\.apache\\.hadoop\\.mapreduce\\.jobhistory\\.TaskAttemptUnsuccessfulCompletionEvent@(.*?)\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "7317849d"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T117",
+   "template": "Thread Thread[<*>] threw an Exception.",
+   "regex": "^\\s*Thread\\s+Thread\\[(\\S+?)\\]\\s+threw\\s+an\\s+Exception\\.\\s*$",
+   "loose_regex": "^\\s*Thread\\s+Thread\\[(.*?)\\]\\s+threw\\s+an\\s+Exception\\.\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "eventHandlingThread,5,main"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T118",
+   "template": "adding path spec: /ws/*",
+   "regex": "^\\s*adding\\s+path\\s+spec:\\s+/ws/\\*\\s*$",
+   "loose_regex": "^\\s*adding\\s+path\\s+spec:\\s+/ws/\\*\\s*$",
+   "event_kind": "configuration or state change",
+   "is_failure": false,
+   "columns": [],
+   "lines": 1
+  }
+ ]
+}
