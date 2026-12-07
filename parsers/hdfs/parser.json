@@ -1,0 +1,771 @@
+{
+ "system": "HDFS",
+ "header_regex": "(?P<date>\\d{6})\\s+(?P<time>\\d{6})\\s+(?P<pid>\\d+)\\s+(?P<level>\\w+)\\s+(?P<component>[\\w.$]+):\\s+(?P<content>.+)",
+ "templates": [
+  {
+   "id": "T1",
+   "template": "PacketResponder <*> for block blk_<*> terminating",
+   "regex": "^\\s*PacketResponder\\s+(\\S+?)\\s+for\\s+block\\s+blk_(\\S+?)\\s+terminating\\s*$",
+   "loose_regex": "^\\s*PacketResponder\\s+(.*?)\\s+for\\s+block\\s+blk_(.*?)\\s+terminating\\s*$",
+   "event_kind": "connection opened or closed",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "1",
+      "0",
+      "2"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.698,
+     "status": "typed",
+     "examples": [
+      "38865049064139660",
+      "-6952295868487656571",
+      "8229193803249955061"
+     ]
+    }
+   ],
+   "lines": 311
+  },
+  {
+   "id": "T2",
+   "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <*>:<*> is added to blk_<*> size <*>",
+   "regex": "^\\s*BLOCK\\*\\s+NameSystem\\.addStoredBlock:\\s+blockMap\\s+updated:\\s+(\\S+?):(\\S+?)\\s+is\\s+added\\s+to\\s+blk_(\\S+?)\\s+size\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*BLOCK\\*\\s+NameSystem\\.addStoredBlock:\\s+blockMap\\s+updated:\\s+(.*?):(.*?)\\s+is\\s+added\\s+to\\s+blk_(.*?)\\s+size\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.251.73.220",
+      "10.251.43.115",
+      "10.251.203.80"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010",
+      "50010",
+      "50010"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.583,
+     "status": "typed",
+     "examples": [
+      "7128370237687728475",
+      "3050920587428079149",
+      "7888946331804732825"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "bytes",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.607,
+     "status": "typed",
+     "examples": [
+      "67108864",
+      "67108864",
+      "67108864"
+     ]
+    }
+   ],
+   "lines": 314
+  },
+  {
+   "id": "T3",
+   "template": "Receiving block <*> src: /<*>:<*> dest: /<*>:<*>",
+   "regex": "^\\s*Receiving\\s+block\\s+(\\S+?)\\s+src:\\s+/(\\S+?):(\\S+?)\\s+dest:\\s+/(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Receiving\\s+block\\s+(.*?)\\s+src:\\s+/(.*?):(.*?)\\s+dest:\\s+/(.*?):(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "blk_5792489080791696128",
+      "blk_1724757848743533110",
+      "blk_-5623176793330377570"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.251.30.6",
+      "10.251.111.130",
+      "10.251.75.228"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "33145",
+      "49851",
+      "53725"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "ip_2",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.251.30.6",
+      "10.251.111.130",
+      "10.251.75.228"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010",
+      "50010",
+      "50010"
+     ]
+    }
+   ],
+   "lines": 292
+  },
+  {
+   "id": "T4",
+   "template": "Received block <*> of size <*> from <*>",
+   "regex": "^\\s*Received\\s+block\\s+(\\S+?)\\s+of\\s+size\\s+(\\S+?)\\s+from\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Received\\s+block\\s+(.*?)\\s+of\\s+size\\s+(.*?)\\s+from\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.653,
+     "status": "typed",
+     "examples": [
+      "blk_3587508140051953248",
+      "blk_5402003568334525940",
+      "blk_9212264480425680329"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "bytes",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.769,
+     "status": "typed",
+     "examples": [
+      "67108864",
+      "67108864",
+      "67108864"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "/10.251.42.84",
+      "/10.251.214.112",
+      "/10.251.123.1"
+     ]
+    }
+   ],
+   "lines": 292
+  },
+  {
+   "id": "T6",
+   "template": "Deleting block <*> file <*>",
+   "regex": "^\\s*Deleting\\s+block\\s+(\\S+?)\\s+file\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Deleting\\s+block\\s+(.*?)\\s+file\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.774,
+     "status": "typed",
+     "examples": [
+      "blk_1781953582842324563",
+      "blk_8483848473254499625",
+      "blk_-8898274302731129139"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "path",
+     "type": "VARCHAR",
+     "label": "file path",
+     "score": 0.6,
+     "status": "typed",
+     "examples": [
+      "/mnt/hadoop/dfs/data/current/subdir5/blk_1781953582842324563",
+      "/mnt/hadoop/dfs/data/current/subdir51/blk_8483848473254499625",
+      "/mnt/hadoop/dfs/data/current/subdir18/blk_-8898274302731129139"
+     ]
+    }
+   ],
+   "lines": 263
+  },
+  {
+   "id": "T7",
+   "template": "BLOCK* NameSystem.delete: <*> is added to invalidSet of <*>:<*>",
+   "regex": "^\\s*BLOCK\\*\\s+NameSystem\\.delete:\\s+(\\S+?)\\s+is\\s+added\\s+to\\s+invalidSet\\s+of\\s+(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*BLOCK\\*\\s+NameSystem\\.delete:\\s+(.*?)\\s+is\\s+added\\s+to\\s+invalidSet\\s+of\\s+(.*?):(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.557,
+     "status": "typed",
+     "examples": [
+      "blk_2568309208894455676",
+      "blk_-1233005817943453613",
+      "blk_-8736461628840265232"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.251.31.160",
+      "10.251.75.49",
+      "10.251.195.70"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010",
+      "50010",
+      "50010"
+     ]
+    }
+   ],
+   "lines": 224
+  },
+  {
+   "id": "T10",
+   "template": "BLOCK* NameSystem.allocateBlock: <*> blk_<*>",
+   "regex": "^\\s*BLOCK\\*\\s+NameSystem\\.allocateBlock:\\s+(\\S+?)\\s+blk_(\\S+?)\\s*$",
+   "loose_regex": "^\\s*BLOCK\\*\\s+NameSystem\\.allocateBlock:\\s+(.*?)\\s+blk_(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "user",
+     "type": "VARCHAR",
+     "label": "user name",
+     "score": 0.808,
+     "status": "typed",
+     "examples": [
+      "/user/root/rand/_temporary/_task_200811092030_0001_m_000590_0/part-00590.",
+      "/user/root/rand/_temporary/_task_200811092030_0001_m_000742_0/part-00742.",
+      "/user/root/rand/_temporary/_task_200811092030_0001_m_000487_0/part-00487."
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "-1727475099218615100",
+      "-7878121102358435702",
+      "-5319073033164653435"
+     ]
+    }
+   ],
+   "lines": 115
+  },
+  {
+   "id": "T11",
+   "template": "<*>:<*>:Got exception while serving blk_<*> to <*>",
+   "regex": "^\\s*(\\S+?):(\\S+?):Got\\s+exception\\s+while\\s+serving\\s+blk_(\\S+?)\\s+to\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*(.*?):(.*?):Got\\s+exception\\s+while\\s+serving\\s+blk_(.*?)\\s+to\\s+(.*?)\\s*$",
+   "event_kind": "exception or crash",
+   "is_failure": true,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.251.30.85",
+      "10.251.126.255",
+      "10.251.123.132"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010",
+      "50010",
+      "50010"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "-2918118818249673980",
+      "8376667364205250596",
+      "3763728533434719668"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "value_3",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "/10.251.90.64:",
+      "/10.251.91.159:",
+      "/10.251.38.214:"
+     ]
+    }
+   ],
+   "lines": 80
+  },
+  {
+   "id": "T12",
+   "template": "<*>:<*> Served block blk_<*> to <*>",
+   "regex": "^\\s*(\\S+?):(\\S+?)\\s+Served\\s+block\\s+blk_(\\S+?)\\s+to\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*(.*?):(.*?)\\s+Served\\s+block\\s+blk_(.*?)\\s+to\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.251.194.213",
+      "10.251.91.229",
+      "10.251.39.192"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010",
+      "50010",
+      "50010"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.583,
+     "status": "typed",
+     "examples": [
+      "-7724713468912166542",
+      "-3358448553918665902",
+      "-5341992729755584578"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "ip_2",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "/10.251.203.80",
+      "/10.251.91.229",
+      "/10.251.39.192"
+     ]
+    }
+   ],
+   "lines": 80
+  },
+  {
+   "id": "T13",
+   "template": "Verification succeeded for <*>",
+   "regex": "^\\s*Verification\\s+succeeded\\s+for\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Verification\\s+succeeded\\s+for\\s+(.*?)\\s*$",
+   "event_kind": "authentication success",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "value",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "blk_-4980916519894289629",
+      "blk_-2827716238972737794",
+      "blk_-1547954353065580372"
+     ]
+    }
+   ],
+   "lines": 20
+  },
+  {
+   "id": "T15",
+   "template": "<*>:<*> Starting thread to transfer block blk_<*> to <*>:<*>",
+   "regex": "^\\s*(\\S+?):(\\S+?)\\s+Starting\\s+thread\\s+to\\s+transfer\\s+block\\s+blk_(\\S+?)\\s+to\\s+(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*(.*?):(.*?)\\s+Starting\\s+thread\\s+to\\s+transfer\\s+block\\s+blk_(.*?)\\s+to\\s+(.*?):(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.250.15.198"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.657,
+     "status": "typed",
+     "examples": [
+      "4292382298896622412"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "ip_2",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.250.15.240"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_2",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    }
+   ],
+   "lines": 1
+  },
+  {
+   "id": "T16",
+   "template": "BLOCK* ask <*>:<*> to delete <*>",
+   "regex": "^\\s*BLOCK\\*\\s+ask\\s+(\\S+?):(\\S+?)\\s+to\\s+delete\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*BLOCK\\*\\s+ask\\s+(.*?):(.*?)\\s+to\\s+delete\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.250.18.114",
+      "10.251.122.79",
+      "10.250.17.177"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010",
+      "50010",
+      "50010"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.501,
+     "status": "typed",
+     "examples": [
+      "blk_-5140072410813878235",
+      "blk_8048594464172649365",
+      "blk_-8570780307468499817 blk_-9122557405432088649 blk_-4393063808227796056 blk_8767569714374844347 blk_7079754042611867581 blk_7608961006114219538 blk_-5017273584996436939 blk_-6537833125980536955 blk_7610838808763810123 blk_3300803097775546532 blk_-5120750586032922592 blk_1577274266662884430 blk_765879159867598347 blk_-9076085976403711202 blk_-3198963348573340497 blk_-4645750029177277209 blk_-5136142986912961316 blk_5677959846373741243 blk_2107477892986152528 blk_-4235116161537008844 blk_6082535783543982566 blk_-4809870147222033236 blk_8818706925296961012 blk_-5203577173046267127 blk_189089569009261656 blk_446299976487589160 blk_-3916247521166632303 blk_-3324962406687427922 blk_-1807424528783081572 blk_-6858401049333055963 blk_6036564204960295926 blk_-8140723044408248078 blk_-3800132731140204959 blk_1716344083117307767 blk_-5194808114606613364 blk_-5473871016976323232 blk_2920934363167004552 blk_8736689095894369097 blk_-7642734632751940776 blk_3408482260833769309 blk_118013751374560901 blk_7963891081239759520 blk_3813114133944383323 blk_3042818489384932576 blk_-4570173726231458270 blk_-1564644006975920581 blk_338095650783321996 blk_3150135312641203550 blk_4285859645577726288 blk_3438772130782939627 blk_2634772258588877972 blk_-6795664812575964130 blk_3923069610304693233 blk_-1782996202120067721 blk_2004418049430157212 blk_1932147224007687756 blk_-582901062969027153 blk_5072240701440032119 blk_-7919006477393039068 blk_-7318022361288598312 blk_-6974693594143537436 blk_-5435767047126325206 blk_-5805500288959332434 blk_-7109885589081848850 blk_2161580591957523893 blk_7240227881194993860 blk_-8298405680648445349 blk_-4253026248821272215 blk_8377661448601579317 blk_8029153852899017155 blk_-8754388319080705916 blk_-7844092300527332901 blk_710178463364063355 blk_-5136849989188547884 blk_8393887138377503163 blk_-6950176077776664217 blk_-6488701068659548195 blk_2537458728254532453 blk_364441107933628577 blk_6207861897580168557 blk_8814943807366894581 blk_-4150682644311695471 blk_9174833667156726933 blk_649427218152856001 blk_-7403541028238011236 blk_-334982586592048773 blk_61908781908925992 blk_6385574357371832424 blk_-66376131060945541 blk_1372596948297458670 blk_-3389135155401857220 blk_-6035411221441929663 blk_-5127580069634421247 blk_-5685246533892022418 blk_4977937528993040451 blk_5680538862600094527 blk_-8378747462487962732 blk_425101290285860876 blk_6306622708327890839 blk_-1067866602168873257"
+     ]
+    }
+   ],
+   "lines": 5
+  },
+  {
+   "id": "T17",
+   "template": "Received block <*> src: /<*>:<*> dest: /<*>:<*> of size <*>",
+   "regex": "^\\s*Received\\s+block\\s+(\\S+?)\\s+src:\\s+/(\\S+?):(\\S+?)\\s+dest:\\s+/(\\S+?):(\\S+?)\\s+of\\s+size\\s+(\\S+?)\\s*$",
+   "loose_regex": "^\\s*Received\\s+block\\s+(.*?)\\s+src:\\s+/(.*?):(.*?)\\s+dest:\\s+/(.*?):(.*?)\\s+of\\s+size\\s+(.*?)\\s*$",
+   "event_kind": "data block or file operation",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "block_id",
+     "type": "VARCHAR",
+     "label": "block id",
+     "score": 0.542,
+     "status": "typed",
+     "examples": [
+      "blk_-4411589101766563890",
+      "blk_1473949624670719319"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.250.14.38",
+      "10.251.29.239"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "bytes",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.536,
+     "status": "typed",
+     "examples": [
+      "37362",
+      "35617"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "ip_2",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.250.14.38",
+      "10.251.29.239"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "bytes_2",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.587,
+     "status": "typed",
+     "examples": [
+      "50010",
+      "50010"
+     ]
+    },
+    {
+     "slot": 5,
+     "column": "bytes_3",
+     "type": "BIGINT",
+     "label": "size in bytes",
+     "score": 0.534,
+     "status": "typed",
+     "examples": [
+      "67108864",
+      "67108864"
+     ]
+    }
+   ],
+   "lines": 2
+  },
+  {
+   "id": "T18",
+   "template": "BLOCK* ask <*>:<*> to replicate <*> to datanode(s) <*>:<*>",
+   "regex": "^\\s*BLOCK\\*\\s+ask\\s+(\\S+?):(\\S+?)\\s+to\\s+replicate\\s+(\\S+?)\\s+to\\s+datanode\\(s\\)\\s+(\\S+?):(\\S+?)\\s*$",
+   "loose_regex": "^\\s*BLOCK\\*\\s+ask\\s+(.*?):(.*?)\\s+to\\s+replicate\\s+(.*?)\\s+to\\s+datanode\\(s\\)\\s+(.*?):(.*?)\\s*$",
+   "event_kind": "routine information",
+   "is_failure": false,
+   "columns": [
+    {
+     "slot": 0,
+     "column": "ip",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.250.14.38"
+     ]
+    },
+    {
+     "slot": 1,
+     "column": "value",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    },
+    {
+     "slot": 2,
+     "column": "value_2",
+     "type": "VARCHAR",
+     "label": null,
+     "score": 0.0,
+     "status": "needs_review",
+     "examples": [
+      "blk_-7571492020523929240"
+     ]
+    },
+    {
+     "slot": 3,
+     "column": "ip_2",
+     "type": "VARCHAR",
+     "label": "ip address",
+     "score": 1.0,
+     "status": "typed",
+     "examples": [
+      "10.251.122.38"
+     ]
+    },
+    {
+     "slot": 4,
+     "column": "value_3",
+     "type": "BIGINT",
+     "label": null,
+     "score": 0.0,
+     "status": "typed",
+     "examples": [
+      "50010"
+     ]
+    }
+   ],
+   "lines": 1
+  }
+ ]
+}
