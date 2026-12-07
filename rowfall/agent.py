@@ -235,7 +235,8 @@ class Agent:
         sql = re.sub(r"^```(?:sql)?|```$", "", sql.strip(), flags=re.MULTILINE).strip()
         for attempt in range(2):
             def run(s=sql):
-                con = duckdb.connect(str(self.db_path), read_only=True)
+                con = duckdb.connect(str(self.db_path), read_only=True,
+                                     config={"enable_external_access": False, "lock_configuration": True})
                 try:
                     cur = con.execute(s)
                     cols = [d[0] for d in cur.description]
