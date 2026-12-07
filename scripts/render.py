@@ -96,7 +96,7 @@ def main():
             f"**{s['llm_calls']['sie']:,} times for {s['lines']:,} lines** (one call per new message shape, "
             f"{s['llm_calls']['sie'] / s['lines']:.3f} per line).\n\n"
             f"Switching SIE off (same agent, examples picked at random instead of by SIE encode + rerank) costs "
-            f"**{(s['GA']['sie'] - s['GA']['random']) * 100:.1f} points of grouping accuracy**; parsing accuracy is "
+            f"**{(s['GA']['sie'] - s['GA']['random']) * 100:.1f} points of grouping accuracy** and adds {s['llm_calls']['random'] - s['llm_calls']['sie']:,} LLM calls; parsing accuracy is "
             f"higher with SIE on {s['wins_pa_vs_random']} of {s['systems']} systems, while the mean is "
             f"{s['PA']['sie']:.1%} vs {s['PA']['random']:.1%}. We report both."
         )
