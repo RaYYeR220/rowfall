@@ -329,6 +329,7 @@ def _git_pr(root: Path, branch: str, slug: str, system: str, body: str) -> dict:
     url = pr.stdout.strip().splitlines()[-1] if pr.returncode == 0 else None
     if not url and "already exists" in pr.stderr:
         url = pr.stderr.strip().split()[-1]
+        subprocess.run(["gh", "pr", "edit", branch, "--body", body], cwd=root, capture_output=True, text=True)
     return {"url": url, "error": None if url else pr.stderr.strip()[-300:]}
 
 
